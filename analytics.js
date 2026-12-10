@@ -9,8 +9,9 @@
      3. de "Cookievoorkeuren"-link in de footer (later wijzigen),
      4. de conversie bij een verzonden contactformulier.
 
-   Toestemming wordt opgeslagen als JSON: {"analytics":bool,"marketing":bool}.
-   Oude waarden ('granted' / 'denied') blijven backward-compatible.
+   Toestemming wordt opgeslagen als 'granted' (alles aan), 'denied' (alles uit)
+   of, bij een gemengde keuze, als JSON: {"analytics":bool,"marketing":bool}.
+   Zo kan het head-fragment 'granted' meteen herkennen, vóór de eerste meting.
    ========================================================================= */
 (function () {
   var ADS_ID = 'AW-18149300990';
@@ -44,7 +45,10 @@
   }
 
   function saveConsent(c) {
-    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    var v = (c.analytics && c.marketing) ? 'granted'
+      : (!c.analytics && !c.marketing) ? 'denied'
+      : JSON.stringify(c);
+    try { localStorage.setItem(KEY, v); } catch (e) {}
   }
 
   /* ---- Microsoft Clarity — pas laden ná toestemming (analytisch) --------- */
@@ -273,7 +277,7 @@
   function init() {
     injectFooterLink();
     var c = readConsent();
-    if (c) { applyConsent(c); } else { buildBar(); }
+    if (c) { saveConsent(c); applyConsent(c); } else { buildBar(); }
   }
 
   if (document.readyState === 'loading') {
