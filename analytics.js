@@ -15,8 +15,6 @@
    ========================================================================= */
 (function () {
   var ADS_ID = 'AW-18149300990';
-  /* Google Ads-conversielabel (deel ná de schuine streep in 'AW-…/XXXX'). */
-  var ADS_CONVERSION_LABEL = 'eXc8CMHhhr4cEP61oc5D';
   var CLARITY_ID = 'xbonrd8v8m';
   var KEY = 'doia-consent';
 
@@ -76,7 +74,6 @@
   /* ---- Publieke helpers ------------------------------------------------- */
   window.doiaTrackLead = function () {
     gtag('event', 'generate_lead', { currency: 'EUR', value: 0 });
-    gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_CONVERSION_LABEL });
   };
   window.doiaResetConsent = function () {
     try { localStorage.removeItem(KEY); } catch (e) {}
