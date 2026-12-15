@@ -16,12 +16,11 @@
     pcErr: 'Please enter a valid Belgian postcode', intlErr: 'Please enter postcode and town',
     cc: 'Country code', ccOther: 'Other', ccFull: '+… full number', intlPh: 'Postcode and town', ctryPh: 'Country',
     lands: ['Belgium', 'Netherlands', 'Luxembourg', 'France', 'Germany', 'Other country'],
-    abroad: 'Project outside Belgium?', town: 'Municipality', optional: 'Optional', choose: 'Choose',
+    abroad: 'Project outside Belgium?', town: 'Municipality', optional: 'optional', choose: 'Choose',
     subject: 'New enquiry doia.be',
     reassure: 'No obligation', reassureAdv: 'Free and without obligation',
     f: {
       name: 'Name', email: 'Email', phone: 'Phone', yourName: 'Your name', you: 'you@email.com',
-      phoneHint: 'I always email you first',
       errName: 'Please enter your name', errEmail: 'Please enter a valid email address', errPhone: 'Please enter your phone number',
       consent: 'I agree to the <a href="/en/privacy">privacy policy</a> and consent to the processing and storage of my personal data by Studio DOIA, for administrative and communication purposes.'
     }
@@ -31,12 +30,11 @@
     pcErr: 'Vul een geldige Belgische postcode in', intlErr: 'Vul postcode en plaats in',
     cc: 'Landcode', ccOther: 'Ander', ccFull: '+… volledig nummer', intlPh: 'Postcode en plaats', ctryPh: 'Land',
     lands: ['België', 'Nederland', 'Luxemburg', 'Frankrijk', 'Duitsland', 'Ander land'],
-    abroad: 'Project buiten België?', town: 'Gemeente', optional: 'Optioneel', choose: 'Kies',
+    abroad: 'Project buiten België?', town: 'Gemeente', optional: 'optioneel', choose: 'Kies',
     subject: 'Nieuwe projectaanvraag doia.be',
     reassure: 'Vrijblijvend', reassureAdv: 'Gratis en vrijblijvend',
     f: {
       name: 'Naam', email: 'E-mail', phone: 'Telefoon', yourName: 'Uw naam', you: 'u@email.com',
-      phoneHint: 'Ik mail u altijd eerst',
       errName: 'Vul uw naam in', errEmail: 'Voer een geldig e-mailadres in', errPhone: 'Vul uw telefoonnummer in',
       consent: 'Ik ga akkoord met het <a href="/privacy">privacybeleid</a> en geef toestemming voor de verwerking en opslag van mijn persoonsgegevens door Studio DOIA, voor administratieve en communicatiedoeleinden.'
     }
@@ -193,7 +191,7 @@
   }
   function phoneField() {
     var c = cc();
-    return '<div class="field" id="f-phone"><label for="phone">' + T.f.phone + ' <span class="req">*</span> · ' + T.f.phoneHint + '</label><div class="tel">' +
+    return '<div class="field" id="f-phone"><label for="phone">' + T.f.phone + ' <span class="req">*</span></label><div class="tel">' +
       '<select id="phone-cc" aria-label="' + T.cc + '">' + CC.map(function (o) { return '<option value="' + o[1] + '"' + (o[1] === c ? ' selected' : '') + '>' + o[0] + ' ' + o[1] + '</option>'; }).join('') +
       '<option value=""' + (c === '' ? ' selected' : '') + '>' + T.ccOther + '</option></select>' +
       '<input type="tel" id="phone" name="phone" autocomplete="tel-national" placeholder="' + (c ? '4 12 34 56 78' : T.ccFull) + '" value="' + esc(st.phone) + '" required /></div>' +
@@ -203,8 +201,8 @@
     var adv = isAdv(), b = Q.bericht, s = Q.bron;
     return field('name', 'text', 'name', T.f.name, T.f.yourName, T.f.errName) +
       '<div class="form__row">' + field('email', 'email', 'email', T.f.email, T.f.you, T.f.errEmail) + phoneField() + '</div>' +
-      '<div class="field"><label for="w-msg">' + (adv ? b.qAdv : b.q) + ' · ' + T.optional + '</label><textarea id="w-msg" placeholder="' + (adv ? b.phAdv : b.ph) + '">' + esc(st.bericht || '') + '</textarea></div>' +
-      '<div class="field"><label for="w-bron">' + s.q + ' · ' + T.optional + '</label><select id="w-bron"><option value="">' + T.choose + '</option>' +
+      '<div class="field"><label for="w-msg">' + (adv ? b.qAdv : b.q) + ' (' + T.optional + ')</label><textarea id="w-msg" placeholder="' + (adv ? b.phAdv : b.ph) + '">' + esc(st.bericht || '') + '</textarea></div>' +
+      '<div class="field"><label for="w-bron">' + s.q + ' (' + T.optional + ')</label><select id="w-bron"><option value="">' + T.choose + '</option>' +
       s.opts.map(function (o) { return '<option' + (st.bron === o.v ? ' selected' : '') + '>' + esc(o.v) + '</option>'; }).join('') + '</select></div>' +
       '<div class="field" id="other-bron"' + (isOther(st.bron) ? '' : ' hidden') + '><input type="text" data-other="bron" aria-label="' + T.specify + '" placeholder="' + T.specify + '" value="' + esc(st.bronX || '') + '" /></div>' +
       '<div class="consent" id="f-consent"><input type="checkbox" id="consent"' + (st.consent ? ' checked' : '') + ' /><label for="consent">' + T.f.consent + ' <span class="req">*</span></label></div>' +
