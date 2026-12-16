@@ -132,7 +132,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/blog" />
     <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/blog" />
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -141,7 +141,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/blog" />
     <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/blog" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/blog" />
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -160,6 +160,42 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/blog/waar-beginnen" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/blog/waar-beginnen" />
     <lastmod>2026-11-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://doia.be/blog/materiaalgids</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/blog/materiaalgids" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/blog/materiaalgids" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/blog/materiaalgids" />
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://doia.be/en/blog/materiaalgids</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/blog/materiaalgids" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/blog/materiaalgids" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/blog/materiaalgids" />
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://doia.be/blog/bouwproces</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/blog/bouwproces" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/blog/bouwproces" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/blog/bouwproces" />
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://doia.be/en/blog/bouwproces</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/blog/bouwproces" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/blog/bouwproces" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/blog/bouwproces" />
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
