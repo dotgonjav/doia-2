@@ -165,9 +165,9 @@
       '<div class="cookie__inner shell">' +
         '<p class="cookie__text">' + T.text + '</p>' +
         '<div class="cookie__actions">' +
+          '<button type="button" class="cookie__btn cookie__btn--ghost" data-cc="accept">' + T.accept + '</button>' +
           '<button type="button" class="cookie__btn cookie__btn--ghost" data-cc="deny">' + T.deny + '</button>' +
           '<button type="button" class="cookie__btn cookie__btn--ghost" data-cc="prefs">' + T.customise + '</button>' +
-          '<button type="button" class="cookie__btn" data-cc="accept">' + T.accept + '</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(barEl);
@@ -216,8 +216,8 @@
       T.cats.forEach(function (c) { list.appendChild(catRow(c, current)); });
       var foot = el('div', 'cookie-prefs__foot');
       foot.innerHTML =
-        '<button type="button" class="cookie__btn cookie__btn--ghost" data-cc="save">' + T.save + '</button>' +
-        '<button type="button" class="cookie__btn" data-cc="accept-all">' + T.accept + '</button>';
+        '<button type="button" class="cookie__btn cookie__btn--ghost" data-cc="accept-all">' + T.accept + '</button>' +
+        '<button type="button" class="cookie__btn cookie__btn--ghost" data-cc="save">' + T.save + '</button>';
       panel.appendChild(head);
       panel.appendChild(list);
       panel.appendChild(foot);

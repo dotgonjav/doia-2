@@ -223,37 +223,25 @@ a { color: inherit; text-decoration: none; }
   .hero__slide.is-active img { transform: scale(1.075); }
 }
 
-/* taalkeuze bij eerste bezoek */
-html.lgate-open{overflow:hidden}
-.lgate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:var(--ink);padding:var(--sp-m) var(--gut);background:color-mix(in srgb,var(--paper) 0%,transparent);-webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%);transition:background 1.2s var(--ease),backdrop-filter 1.2s var(--ease),-webkit-backdrop-filter 1.2s var(--ease)}
-.lgate.is-in{background:color-mix(in srgb,var(--paper) 62%,transparent);-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%)}
-.lgate.is-in.is-out{background:color-mix(in srgb,var(--paper) 0%,transparent);-webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%);pointer-events:none;transition-delay:.25s}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.lgate.is-in{background:color-mix(in srgb,var(--paper) 94%,transparent)}}
-.lgate__inner{display:grid;justify-items:center;text-align:center;gap:var(--sp-xs);width:fit-content;max-width:100%;transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.lgate.is-out .lgate__inner,.lgate.is-leaving .lgate__inner{opacity:0;transform:translateY(-16px)}
-.lgate__eyebrow,.lgate__ask{font-family:var(--mono);text-transform:uppercase;letter-spacing:.18em;font-size:.64rem;color:var(--ink-2);margin:0}
-.lgate__ask span{opacity:.5;padding-inline:6px}
-.lgate__mark{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.28em;font-size:clamp(1.1rem,2.6vw,2rem);line-height:1;padding-left:.28em;white-space:nowrap}
-.lgate__mark span{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(.25s + var(--i) * .055s)}
-.lgate.is-in .lgate__mark span{opacity:1;transform:none;filter:none}
-.lgate__rule{display:block;width:min(320px,60%);height:1px;background:var(--ink);transform:scaleX(0);transition:transform 1.2s var(--ease) .9s}
-.lgate.is-in .lgate__rule{transform:scaleX(1)}
-.lgate__eyebrow,.lgate__ask,.lgate__choices,.lgate__tag{opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.lgate__eyebrow{transition-delay:.1s}.lgate__ask{transition-delay:1.15s}.lgate__choices{transition-delay:1.3s}.lgate__tag{transition-delay:1.5s}
-.lgate.is-in .lgate__eyebrow,.lgate.is-in .lgate__ask,.lgate.is-in .lgate__choices,.lgate.is-in .lgate__tag{opacity:1;transform:none}
-.lgate__mark{margin-block:0 var(--sp-s)}
-.lgate__ask{margin-top:var(--sp-s);text-wrap:balance}
-@media (min-width:560px){.lgate__ask{white-space:nowrap}}
-.lgate__choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;gap:8px;width:100%;padding-inline:calc(clamp(1.1rem,2.6vw,2rem) * .28)}
-.lgate__opt{display:grid;justify-items:center;gap:8px;padding:10px 12px;background:color-mix(in srgb,var(--paper) 0%,transparent);border:1px solid var(--ink);color:var(--ink);font:inherit;cursor:pointer;border-radius:0;transition:background .5s var(--ease),color .5s var(--ease)}
-.lgate__code{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:var(--ink-2);transition:color .5s var(--ease)}
-.lgate__name{font-family:var(--sans);font-weight:300;letter-spacing:-.02em;font-size:clamp(.9rem,1.2vw,1rem);line-height:1}
-.lgate__go{display:inline-flex;gap:8px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:.64rem;color:var(--ink-2);transition:gap .4s var(--ease),color .5s var(--ease)}
-.lgate__opt:hover,.lgate__opt:focus-visible{background:var(--ink);color:var(--paper);outline:0}
-.lgate__opt:hover .lgate__code,.lgate__opt:hover .lgate__go,.lgate__opt:focus-visible .lgate__code,.lgate__opt:focus-visible .lgate__go{color:var(--paper)}
-.lgate__opt:hover .lgate__go,.lgate__opt:focus-visible .lgate__go{gap:16px}
-@media (max-width:480px){.lgate__mark{letter-spacing:.2em}.lgate__opt{padding-inline:8px}}
-@media (prefers-reduced-motion:reduce){.lgate,.lgate *{transition:none!important}}
+/* korte merkintro bij eerste bezoek (lang.js) */
+.lintro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--paper);color:var(--ink);cursor:pointer;transition:opacity .7s var(--ease)}
+.lintro.is-out{opacity:0;pointer-events:none}
+.lintro__mark{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.28em;font-size:clamp(1.1rem,2.6vw,2rem);line-height:1;padding-left:.28em;white-space:nowrap;transition:transform .7s var(--ease)}
+.lintro.is-out .lintro__mark{transform:translateY(-12px)}
+.lintro__mark span{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(6px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease);transition-delay:calc(.1s + var(--i) * .04s)}
+.lintro.is-in .lintro__mark span{opacity:1;transform:none;filter:none}
+@media (max-width:480px){.lintro__mark{letter-spacing:.2em}}
+
+/* discrete taalmelding bovenaan (lang.js) */
+.lhint{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:10px calc(var(--gut) + 36px) 10px var(--gut);background:var(--ink);color:var(--paper);font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:.62rem;line-height:1.4;transform:translateY(-100%);transition:transform .5s var(--ease)}
+.lhint.is-in{transform:none}
+.lhint__msg{margin:0;color:var(--line)}
+.lhint__go{color:var(--paper);border-bottom:1px solid currentColor;padding-bottom:2px}
+.lhint__go:hover,.lhint__go:focus-visible{color:var(--line);outline:0}
+.lhint__x{position:absolute;right:var(--gut);top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;background:none;border:0;color:var(--paper);font:inherit;font-size:1rem;letter-spacing:0;cursor:pointer}
+.lhint__x:focus-visible{outline:1px solid var(--paper)}
+html.has-lhint .nav{top:var(--lhint-h,0px)}
+@media (prefers-reduced-motion:reduce){.lintro,.lintro *,.lhint{transition:none!important}}
 
 /* =========================================================================
    FOOTER

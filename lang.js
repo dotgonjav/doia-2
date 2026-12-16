@@ -1,85 +1,92 @@
-// DOIA — taalkeuze bij eerste bezoek (NL / EN). Keuze wordt onthouden; nooit automatisch doorsturen.
+// DOIA — korte merkintro bij eerste bezoek + discrete taalmelding (NL / EN).
+// Nooit automatisch doorsturen. Geen keuze nodig om de site te zien.
 (function () {
   'use strict';
-  var KEY = 'doia-lang';
+  var KEY = 'doia-lang', INTRO = 'doia-intro';
   var html = document.documentElement;
   var pageLang = (html.getAttribute('lang') || 'nl').slice(0, 2).toLowerCase() === 'en' ? 'en' : 'nl';
-  function remember(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  var other = pageLang === 'nl' ? 'en' : 'nl';
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  // nav-toggle onthoudt ook de keuze
+  // nav-toggle onthoudt de taalkeuze
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.nav__lang a');
-    if (a) remember(pageLang === 'nl' ? 'en' : 'nl');
+    if (a) set(KEY, other);
   });
 
-  var stored = null;
-  try { stored = localStorage.getItem(KEY); } catch (e) { return; }
-  var force = /[?&]taalkeuze\b/.test(location.search);
-  if (stored && !force) return;
   if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|pinterest/i.test(navigator.userAgent)) return;
+
+  var qs = location.search;
+  var force = /[?&](intro|taalkeuze)\b/.test(qs);
+  // bezoekers via advertenties of campagnelinks zien geen intro
+  var fromAd = /[?&](gclid|gbraid|wbraid|utm_source|utm_medium|utm_campaign|fbclid|msclkid)=/.test(qs);
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function altUrl(l) {
     var el = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
     if (!el) return null;
-    try { var u = new URL(el.getAttribute('href'), location.href); return u.pathname + location.search + location.hash; } catch (e) { return null; }
-  }
-  var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
-  var suggested = navLang === 'en' ? 'en' : (navLang === 'nl' ? 'nl' : pageLang);
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function letters(s) {
-    return s.split('').map(function (c, i) {
-      return '<span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>';
-    }).join('');
+    try { var u = new URL(el.getAttribute('href'), location.href); return u.pathname + location.hash; } catch (e) { return null; }
   }
 
-  function build() {
+  /* ---- 1. Korte merkintro (eenmalig, ±1,5 s, geen knoppen) ---- */
+  function intro(done) {
+    if (!force && (get(INTRO) || fromAd || reduce)) return done();
+    set(INTRO, '1');
+    var name = 'Studio DOIA';
     var g = document.createElement('div');
-    g.className = 'lgate';
-    g.setAttribute('role', 'dialog');
-    g.setAttribute('aria-modal', 'true');
-    g.setAttribute('aria-labelledby', 'lgate-mark');
-    g.innerHTML =
-      '<div class="lgate__inner">' +
-                '<div class="lgate__mark" id="lgate-mark" aria-label="Studio DOIA">' + letters('Studio DOIA') + '</div>' +
-        '<div class="lgate__choices">' +
-          '<button type="button" class="lgate__opt" data-l="nl" lang="nl"><span class="lgate__name">Nederlands</span></button>' +
-          '<button type="button" class="lgate__opt" data-l="en" lang="en"><span class="lgate__name">English</span></button>' +
-        '</div>' +
-      '</div>';
+    g.className = 'lintro';
+    g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = '<div class="lintro__mark">' + name.split('').map(function (c, i) {
+      return '<span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>';
+    }).join('') + '</div>';
     document.body.appendChild(g);
-    html.classList.add('lgate-open');
     requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add('is-in'); }); });
-
-    var first = g.querySelector('[data-l="' + suggested + '"]');
-    setTimeout(function () { first.focus({ preventScroll: true }); }, reduce ? 0 : 1400);
-
+    var closed = false;
     function close() {
+      if (closed) return; closed = true;
       g.classList.add('is-out');
-      html.classList.remove('lgate-open');
-      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, reduce ? 0 : 1600);
+      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); done(); }, 700);
     }
-    function choose(l) {
-      remember(l);
-      var url = l !== pageLang && altUrl(l);
-      if (url) {
-        g.classList.add('is-leaving');
-        setTimeout(function () { location.href = url; }, reduce ? 0 : 450);
-      } else close();
-    }
-    g.addEventListener('click', function (e) {
-      var b = e.target.closest('.lgate__opt');
-      if (b) choose(b.getAttribute('data-l'));
-    });
-    g.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { remember(pageLang); close(); }
-      if (e.key === 'Tab') {
-        var o = g.querySelectorAll('.lgate__opt');
-        if (e.shiftKey && document.activeElement === o[0]) { e.preventDefault(); o[1].focus(); }
-        else if (!e.shiftKey && document.activeElement === o[1]) { e.preventDefault(); o[0].focus(); }
-      }
+    var t = setTimeout(close, 1500);
+    g.addEventListener('click', function () { clearTimeout(t); close(); });
+    window.addEventListener('keydown', function k() { window.removeEventListener('keydown', k); clearTimeout(t); close(); });
+    window.addEventListener('wheel', function w() { window.removeEventListener('wheel', w); clearTimeout(t); close(); }, { passive: true });
+    window.addEventListener('touchmove', function m() { window.removeEventListener('touchmove', m); clearTimeout(t); close(); }, { passive: true });
+  }
+
+  /* ---- 2. Smalle taalmelding, alleen als de browser de andere taal spreekt ---- */
+  function hint() {
+    if (get(KEY) && !force) return;
+    var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+    if (navLang !== other && !force) return;
+    var url = altUrl(other);
+    if (!url) return;
+    var txt = other === 'en'
+      ? { msg: 'This page is also available in English.', go: 'English →', close: 'Close' }
+      : { msg: 'Deze pagina bestaat ook in het Nederlands.', go: 'Nederlands →', close: 'Sluiten' };
+    var b = document.createElement('div');
+    b.className = 'lhint';
+    b.setAttribute('role', 'region');
+    b.setAttribute('aria-label', other === 'en' ? 'Language' : 'Taal');
+    b.innerHTML =
+      '<p class="lhint__msg" lang="' + other + '">' + txt.msg + '</p>' +
+      '<a class="lhint__go" href="' + url + '" lang="' + other + '" hreflang="' + other + '">' + txt.go + '</a>' +
+      '<button type="button" class="lhint__x" aria-label="' + txt.close + '"><span aria-hidden="true">×</span></button>';
+    document.body.insertBefore(b, document.body.firstChild);
+    function fit() { html.style.setProperty('--lhint-h', b.offsetHeight + 'px'); }
+    fit(); window.addEventListener('resize', fit);
+    html.classList.add('has-lhint');
+    requestAnimationFrame(function () { b.classList.add('is-in'); });
+    b.querySelector('.lhint__go').addEventListener('click', function () { set(KEY, other); });
+    b.querySelector('.lhint__x').addEventListener('click', function () {
+      set(KEY, pageLang);
+      b.classList.remove('is-in');
+      html.classList.remove('has-lhint');
+      setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 400);
     });
   }
 
-  if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
+  function start() { intro(hint); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
