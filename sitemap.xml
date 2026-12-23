@@ -56,15 +56,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://doia.be/werk/shar</loc>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/werk/shar" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/work/shar" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/werk/shar" />
-    <lastmod>2026-09-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://doia.be/en/</loc>
     <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/" />
@@ -114,15 +105,6 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/werk/ger" />
     <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/work/ger" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/werk/ger" />
-    <lastmod>2026-09-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://doia.be/en/work/shar</loc>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://doia.be/werk/shar" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://doia.be/en/work/shar" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://doia.be/werk/shar" />
     <lastmod>2026-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

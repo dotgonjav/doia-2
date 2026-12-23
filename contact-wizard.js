@@ -1,6 +1,6 @@
 /*
  * Contactformulier doia.be, ingekorte versie (december 2026)
- * Ruimtelijk advies: 3 stappen. Alle andere diensten: 4 stappen.
+ * 4 stappen. Elke aanvraag start met een vrijblijvende kennismaking.
  * Vervangt het vorige contact-wizard.js. Werkt met dezelfde HTML, styles.css en postcodes-be.js.
  * Let op: window.doiaTrackLead() onderaan meet de leads in Google. Niet verwijderen.
  */
@@ -11,28 +11,28 @@
 
   /* ---------- Teksten ---------- */
   var T = EN ? {
-    back: '← Previous', next: 'Next →', send: 'Send enquiry →', sendAdv: 'Book free visit →', sending: 'Sending…',
+    back: '← Previous', next: 'Next →', send: 'Send enquiry →', sendAdv: 'Send enquiry →', sending: 'Sending…',
     need: 'Choose an option to continue', fill: 'Please fill this in to continue', specify: 'Please specify',
     pcErr: 'Please enter a valid Belgian postcode', intlErr: 'Please enter postcode and town',
     cc: 'Country code', ccOther: 'Other', ccFull: '+… full number', intlPh: 'Postcode and town', ctryPh: 'Country',
     lands: ['Belgium', 'Netherlands', 'Luxembourg', 'France', 'Germany', 'Other country'],
     abroad: 'Project outside Belgium?', town: 'Municipality', optional: 'optional', choose: 'Choose',
     subject: 'New enquiry doia.be',
-    reassure: 'No obligation', reassureAdv: 'Free and without obligation',
+    reassure: 'No obligation', reassureAdv: 'No obligation',
     f: {
       name: 'Name', email: 'Email', phone: 'Phone', yourName: 'Your name', you: 'you@email.com',
       errName: 'Please enter your name', errEmail: 'Please enter a valid email address', errPhone: 'Please enter your phone number',
       consent: 'I agree to the <a href="/en/privacy">privacy policy</a> and consent to the processing and storage of my personal data by Studio DOIA, for administrative and communication purposes.'
     }
   } : {
-    back: '← Vorige', next: 'Volgende →', send: 'Verstuur aanvraag →', sendAdv: 'Plan gratis bezoek →', sending: 'Verzenden…',
+    back: '← Vorige', next: 'Volgende →', send: 'Verstuur aanvraag →', sendAdv: 'Verstuur aanvraag →', sending: 'Verzenden…',
     need: 'Kies een optie om verder te gaan', fill: 'Vul dit in om verder te gaan', specify: 'Vul zelf in',
     pcErr: 'Vul een geldige Belgische postcode in', intlErr: 'Vul postcode en plaats in',
     cc: 'Landcode', ccOther: 'Ander', ccFull: '+… volledig nummer', intlPh: 'Postcode en plaats', ctryPh: 'Land',
     lands: ['België', 'Nederland', 'Luxemburg', 'Frankrijk', 'Duitsland', 'Ander land'],
     abroad: 'Project buiten België?', town: 'Gemeente', optional: 'optioneel', choose: 'Kies',
     subject: 'Nieuwe projectaanvraag doia.be',
-    reassure: 'Vrijblijvend', reassureAdv: 'Gratis en vrijblijvend',
+    reassure: 'Vrijblijvend', reassureAdv: 'Vrijblijvend',
     f: {
       name: 'Naam', email: 'E-mail', phone: 'Telefoon', yourName: 'Uw naam', you: 'u@email.com',
       errName: 'Vul uw naam in', errEmail: 'Voer een geldig e-mailadres in', errPhone: 'Vul uw telefoonnummer in',
@@ -44,7 +44,6 @@
    * label = naam van het veld in de mail die je ontvangt */
   var Q = EN ? {
     dienst: { label: 'Service', q: 'How can I help you?', opts: [
-      { v: 'Spatial advice', s: 'Free site visit with advice on site', k: 'advies' },
       { v: 'Design', s: 'Complete concept, plans and 3D', k: 'ontwerp' },
       { v: 'Design with guidance', s: 'Design, bill of quantities, tender and site', k: 'begeleiding' },
       { v: 'Not sure yet', s: 'To be explored together' }] },
@@ -52,11 +51,10 @@
     locatie: { label: 'Location', q: 'Postcode of the project', ph: 'Postcode' },
     timing: { label: 'Timing', q: 'When would you like to start?', opts: ['As soon as possible', 'Within 3 months', 'In 3 to 6 months', 'Later than 6 months', 'Not sure yet'] },
     budget: { label: 'Budget', q: 'What budget do you roughly have in mind?', hint: 'Indicative building cost, excluding fees', opts: ['Under € 25,000', '€ 25,000 – 75,000', '€ 75,000 – 150,000', '€ 150,000 – 300,000', 'Over € 300,000', 'Not sure yet'] },
-    bericht: { label: 'Message', q: 'Anything else you would like to share?', ph: 'E.g. which rooms, floor area, new build or renovation', qAdv: 'What would you like advice on?', phAdv: 'E.g. living room layout, colours, materials' },
+    bericht: { label: 'Message', q: 'Anything else you would like to share?', ph: 'E.g. which rooms, floor area, renovation or new interior', qAdv: 'What would you like advice on?', phAdv: 'E.g. living room layout, colours, materials' },
     bron: { label: 'Source', q: 'How did you hear about Studio DOIA?', opts: ['Google', 'Google Maps', 'Instagram', 'LinkedIn', 'Word of mouth', 'Other'] }
   } : {
     dienst: { label: 'Dienst', q: 'Waarmee kan ik u helpen?', opts: [
-      { v: 'Ruimtelijk advies', s: 'Gratis plaatsbezoek met advies ter plaatse', k: 'advies' },
       { v: 'Ontwerp', s: 'Volledig concept, plannen en 3D', k: 'ontwerp' },
       { v: 'Ontwerp met begeleiding', s: 'Ontwerp, meetstaat, aanbesteding en werf', k: 'begeleiding' },
       { v: 'Weet ik nog niet', s: 'Samen bekijken wat past' }] },
@@ -64,7 +62,7 @@
     locatie: { label: 'Locatie', q: 'Postcode van het project', ph: 'Postcode' },
     timing: { label: 'Timing', q: 'Wanneer wilt u starten?', opts: ['Zo snel mogelijk', 'Binnen 3 maanden', 'Over 3 tot 6 maanden', 'Later dan 6 maanden', 'Weet ik nog niet'] },
     budget: { label: 'Budget', q: 'Welk budget heeft u ongeveer voor ogen?', hint: 'Indicatieve bouwkost, exclusief erelonen', opts: ['Minder dan 25.000 €', '25.000 – 75.000 €', '75.000 – 150.000 €', '150.000 – 300.000 €', 'Meer dan 300.000 €', 'Weet ik nog niet'] },
-    bericht: { label: 'Bericht', q: 'Wilt u nog iets vertellen?', ph: 'Bv. welke ruimtes, oppervlakte, nieuwbouw of renovatie', qAdv: 'Waarover wilt u advies?', phAdv: 'Bv. indeling van de living, kleuren, materialen' },
+    bericht: { label: 'Bericht', q: 'Wilt u nog iets vertellen?', ph: 'Bv. welke ruimtes, oppervlakte, renovatie of nieuwe inrichting', qAdv: 'Waarover wilt u advies?', phAdv: 'Bv. indeling van de living, kleuren, materialen' },
     bron: { label: 'Bron', q: 'Hoe heeft u Studio DOIA leren kennen?', opts: ['Google', 'Google Maps', 'Instagram', 'LinkedIn', 'Via via', 'Ander'] }
   };
   Object.keys(Q).forEach(function (id) {
@@ -87,7 +85,7 @@
   var st = { name: '', email: '', phone: '', cc: null, consent: false, land: 0, landOpen: false, pc: '', intl: '', ctry: '' };
   var i = 0, timer;
 
-  /* ?dienst=advies|ontwerp|begeleiding in de link kiest de dienst vooraf */
+  /* ?dienst=ontwerp|begeleiding in de link kiest de dienst vooraf */
   var pre = new URLSearchParams(location.search).get('dienst');
   Q.dienst.opts.forEach(function (o) { if (o.k && o.k === pre) st.dienst = o.v; });
 
@@ -154,7 +152,7 @@
   /* ---------- Bouwstenen ---------- */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function isOther(v) { return v === 'Ander' || v === 'Other'; }
-  function isAdv() { return st.dienst === Q.dienst.opts[0].v; }
+  function isAdv() { return Q.dienst.opts.some(function (o) { return o.k === 'advies' && o.v === st.dienst; }); }
   function steps() { return S.filter(function (s) { return !(s.noAdv && isAdv()); }); }
   function optBtn(attr, v, sub, on, small) {
     return '<button type="button" class="opt' + (small ? ' opt--sm' : '') + '" ' + attr + ' aria-pressed="' + !!on + '"><span class="opt__box"></span><span class="opt__txt"><span class="opt__v">' + esc(v) + '</span>' + (sub ? '<span class="opt__s">' + esc(sub) + '</span>' : '') + '</span></button>';
