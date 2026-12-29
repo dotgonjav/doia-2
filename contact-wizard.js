@@ -64,7 +64,7 @@
 
   var stage = document.getElementById('wiz-stage');
   var bBack = document.getElementById('wiz-back'), bSkip = document.getElementById('wiz-skip'), bNext = document.getElementById('wiz-next');
-  var errEl = document.getElementById('form-error'), sent = document.getElementById('sent');
+  var errEl = document.getElementById('form-error');
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var st = { first: '', last: '', email: '', phone: '', cc: null, consent: false, where: '', pc: '', intl: '', ctry: '' };
   var i = 0;
@@ -291,13 +291,12 @@
     var fullName = st.first.trim() + ' ' + st.last.trim();
     fd.delete('first'); fd.delete('last'); fd.set('name', fullName); fd.set('email', st.email.trim()); fd.set('phone', fullPhone());
     fd.set('subject', T.subject + (interest ? ' · ' + interest : ''));
-    var rows = [];
-    if (interest) { fd.append(T.interest, interest); rows.push([T.interest, interest]); }
+    if (interest) { fd.append(T.interest, interest); }
     S.forEach(function (s) {
       s.fields.forEach(function (id) {
         var v = String(st[id] || '').trim(); if (!v) return;
         if (Q[id].opts && isOther(v) && (st[id + 'X'] || '').trim()) v += ': ' + st[id + 'X'].trim();
-        fd.append(Q[id].label, v); rows.push([Q[id].label, v]);
+        fd.append(Q[id].label, v);
       });
     });
     bNext.disabled = true; bNext.textContent = T.sending;
@@ -306,13 +305,8 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.success) throw new Error('submit failed');
-        rows.push([T.f.name, fullName], [T.f.email, st.email.trim()], [T.f.phone, fullPhone()]);
-        document.getElementById('sum').innerHTML = rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
-        form.style.display = 'none';
-        sent.classList.add('show');
-        var r = sent.getBoundingClientRect();
-        if (r.top < 70) window.scrollTo({ top: window.scrollY + r.top - 110, behavior: 'smooth' });
         if (window.doiaTrackLead) window.doiaTrackLead(); /* leadmeting Google: laten staan */
+        setTimeout(function () { location.href = EN ? '/en/thank-you' : '/bedankt'; }, 400); /* meting eerst laten vertrekken */
       })
       .catch(function () { bNext.disabled = false; bNext.textContent = T.send; if (errEl) errEl.hidden = false; });
   }

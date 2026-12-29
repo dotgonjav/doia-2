@@ -166,10 +166,6 @@
   }
   .submit:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); gap: 24px; }
 
-  .form__sent { display: none; }
-  .form__sent.show { display: block; }
-  .form__sent .eyebrow { color: var(--ink); margin-bottom: 16px; }
-  .form__sent p { color: var(--ink-2); max-width: 48ch; }
 
   /* wizard */
   .wiz [hidden] { display: none !important; }
@@ -205,10 +201,6 @@
   .wiz__back, .wiz__skip { background: none; border: 0; padding: 8px 0; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.66rem; color: var(--ink-3); cursor: pointer; transition: color 0.35s var(--ease); }
   .wiz__back:hover, .wiz__skip:hover { color: var(--ink); }
   .wiz__nav .submit { margin: 0 0 0 auto; }
-  .sum { display: grid; margin-top: var(--sp-s); border-top: 1px solid var(--line); }
-  .sum div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .sum dt { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.62rem; color: var(--ink-3); padding-top: 0.35em; }
-  .sum dd { color: var(--ink); font-weight: 300; }
 
   /* zelfde twee kolommen als de andere pagina's: titel links, vragen rechts */
   @media (min-width: 860px) {
@@ -216,7 +208,7 @@
     .wiz__stage > * { grid-column: 2; }
     .wiz__stage > .wiz__q { grid-column: 1; grid-row: 1; }
     .wiz__stage > .wiz__q + * { grid-row: 1; }
-    .wiz__nav, .form__error, .form__sent { margin-left: calc(50% + var(--sp-m) / 2); }
+    .wiz__nav, .form__error { margin-left: calc(50% + var(--sp-m) / 2); }
   }
 
   .form__error { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; color: #9a3b2e; text-transform: uppercase; margin-top: 4px; }
@@ -250,11 +242,6 @@
         <div class="wiz__nav"><button type="button" class="wiz__back" id="wiz-back">← Vorige</button><button type="button" class="wiz__skip" id="wiz-skip">Overslaan</button><button type="button" class="submit" id="wiz-next">Volgende →</button></div>
         <p class="form__error" id="form-error" hidden>Er ging iets mis bij het verzenden. Probeer opnieuw of mail rechtstreeks naar hello@doia.be.</p>
       </form>
-      <div class="form__sent" id="sent">
-        <p class="eyebrow">Aanvraag ontvangen</p>
-        <p>Bedankt. Ik lees elke aanvraag persoonlijk en neem contact op om een eerste gesprek bij u te plannen.</p>
-        <dl class="sum" id="sum"></dl>
-      </div>
       <noscript><p>Mail rechtstreeks naar <a href="mailto:hello@doia.be">hello@doia.be</a>.</p></noscript>
     </div>
     <!-- info -->
@@ -311,6 +298,6 @@
 </footer>
 <script src="app.js"></script>
 <script src="lang.js" defer></script>
-<script src="contact-wizard.js?v=20261230"></script>
+<script src="contact-wizard.js?v=20261230b"></script>
 </body>
 </html>
