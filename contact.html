@@ -176,9 +176,6 @@
   .tel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
   .tel select { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; padding: 12px 8px 12px 12px; cursor: pointer; }
   .wiz { display: grid; gap: var(--sp-m); }
-  .wiz__top { display: grid; gap: 12px; }
-  .wiz__bar { height: 1px; background: var(--line); overflow: hidden; }
-  .wiz__bar span { display: block; height: 100%; width: 0; background: var(--ink); transition: width 0.6s var(--ease); }
   .wiz__stage { display: grid; gap: var(--sp-s); animation: wizIn 0.5s var(--ease); }
   @keyframes wizIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .wiz__q { font-weight: 300; letter-spacing: -0.01em; line-height: 1.1; font-size: clamp(1.5rem, 3vw, 2.3rem); }
@@ -219,7 +216,7 @@
     .wiz__stage > * { grid-column: 2; }
     .wiz__stage > .wiz__q { grid-column: 1; grid-row: 1; }
     .wiz__stage > .wiz__q + * { grid-row: 1; }
-    .wiz__top, .wiz__nav, .form__error, .form__sent { margin-left: calc(50% + var(--sp-m) / 2); }
+    .wiz__nav, .form__error, .form__sent { margin-left: calc(50% + var(--sp-m) / 2); }
   }
 
   .form__error { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; color: #9a3b2e; text-transform: uppercase; margin-top: 4px; }
@@ -249,7 +246,6 @@
         <input type="hidden" name="access_key" value="abdd04eb-fa04-48cb-b314-44b6ef3f275d" />
         <input type="hidden" name="subject" value="Nieuwe projectaanvraag doia.be" />
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important" />
-        <div class="wiz__top"><div class="wiz__bar"><span id="wiz-bar"></span></div></div>
         <div class="wiz__stage" id="wiz-stage" aria-live="polite"></div>
         <div class="wiz__nav"><button type="button" class="wiz__back" id="wiz-back">← Vorige</button><button type="button" class="wiz__skip" id="wiz-skip">Overslaan</button><button type="button" class="submit" id="wiz-next">Volgende →</button></div>
         <p class="form__error" id="form-error" hidden>Er ging iets mis bij het verzenden. Probeer opnieuw of mail rechtstreeks naar hello@doia.be.</p>
@@ -315,6 +311,6 @@
 </footer>
 <script src="app.js"></script>
 <script src="lang.js" defer></script>
-<script src="contact-wizard.js?v=20261229l"></script>
+<script src="contact-wizard.js?v=20261230"></script>
 </body>
 </html>

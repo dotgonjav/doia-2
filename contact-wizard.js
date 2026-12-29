@@ -62,7 +62,7 @@
     { id: 'contact', fields: ['bericht', 'bron'], contact: true, q: EN ? 'How can I reach you?' : 'Hoe kan ik u bereiken?' }
   ];
 
-  var stage = document.getElementById('wiz-stage'), bar = document.getElementById('wiz-bar');
+  var stage = document.getElementById('wiz-stage');
   var bBack = document.getElementById('wiz-back'), bSkip = document.getElementById('wiz-skip'), bNext = document.getElementById('wiz-next');
   var errEl = document.getElementById('form-error'), sent = document.getElementById('sent');
   var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -190,10 +190,6 @@
   }
 
   /* ---------- Tonen ---------- */
-  function progress() {
-    var p = i + 1;
-    bar.style.width = (p / S.length * 100) + '%';
-  }
   function render(focus) {
     var s = S[i], h;
     h = '<h2 class="wiz__q">' + s.q + '</h2>';
@@ -204,7 +200,6 @@
     }).join('');
     stage.innerHTML = h;
     if (document.getElementById('pc-out')) pcShow();
-    progress();
     bBack.style.visibility = i ? 'visible' : 'hidden';
     if (bSkip) bSkip.hidden = true;
     bNext.textContent = s.contact ? T.send : T.next;
