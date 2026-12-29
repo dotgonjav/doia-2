@@ -146,30 +146,8 @@
     display: inline; border-bottom: 1px solid transparent;
     transition: border-color 0.4s var(--ease);
   }
-  .card:hover .card__title { border-color: var(--ink); }
+  a.card:hover .card__title, a.card:focus-visible .card__title { border-color: var(--ink); }
 
-  .card__desc {
-    color: var(--ink-2); margin-top: 12px;
-    font-size: 0.95rem; max-width: 34ch;
-  }
-  .card__meta {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px;
-    font-family: var(--mono); font-size: 0.62rem;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3);
-  }
-  .card__meta span + span::before { content: "·"; margin-right: 8px; }
-
-  .card__cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    margin-top: 16px;
-    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em;
-    font-size: 0.66rem; color: var(--ink);
-    border-bottom: 1px solid var(--ink); padding-bottom: 4px;
-    transition: gap 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
-  }
-  .card__cta span { transition: transform 0.4s var(--ease); }
-  .card:hover .card__cta { gap: 16px; color: var(--ink); border-color: var(--ink); }
   .cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
   .cta h2 { font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 6vw, 4.6rem); max-width: 18ch; margin: 0 auto var(--sp-m); }
   .btn {
@@ -182,7 +160,6 @@
   .btn:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); gap: 24px; }
   .card--soon { cursor: default; }
   .card__frame--soon { display: grid; place-items: center; color: var(--ink-3); }
-  .card__soon { display: inline-block; margin-top: 16px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.66rem; color: var(--ink-3); }
 </style>
 </head>
 <body>
@@ -211,8 +188,6 @@
         <img src="images/baigal-02.jpg" alt="Baigal, slaapkamer in gezwart hout met zicht op het landschap" loading="lazy" />
       </div>
       <span class="card__title">Baigal</span>
-      <p class="card__desc">Een verblijf in gezwart hout, opengebroken door rood travertijn en één raam op het landschap.</p>
-      <span class="card__cta">Bekijk project <span aria-hidden="true">&rarr;</span></span>
     </a>
 
     <a href="/werk/ger" class="card reveal d1">
@@ -220,15 +195,11 @@
         <img src="images/ger-06.jpg" alt="Ger, eettafel met zwarte spijlenstoelen en booglamp voor een groen schilderij" loading="lazy" />
       </div>
       <span class="card__title">Ger</span>
-      <p class="card__desc">Een woning in licht travertijn, gerookt eiken en kalkpleister, van keuken en leefruimte tot slaapkamer en badkamer.</p>
-      <span class="card__cta">Bekijk project <span aria-hidden="true">&rarr;</span></span>
     </a>
 
     <div class="card card--soon reveal d2">
       <div class="card__frame card__frame--soon"><span class="mono">In voorbereiding</span></div>
       <span class="card__title">Shar</span>
-      <p class="card__desc">Een nieuwe bewoning binnen een ruw betonnen casco, atelier onder en verblijf boven. Blauw draagt, geel woont.</p>
-      <span class="card__soon">Binnenkort</span>
     </div>
 
   </section>
