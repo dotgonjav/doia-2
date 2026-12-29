@@ -106,24 +106,6 @@
   .portrait, .wide { padding-bottom: var(--sp-xl); }
   .wide-img-credit { display: block; margin-top: 4px; text-align: right; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 
-  /* material: sensory triptych */
-  .senses { grid-column: 1 / -1; display: grid; gap: var(--sp-xs); }
-  @media (min-width: 720px) { .senses { grid-template-columns: repeat(3, 1fr); } }
-  .sense { padding: var(--sp-s); border: 1px solid var(--line); background: var(--paper); }
-  .sense__label { display: block; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.66rem; color: var(--ink); margin-bottom: 16px; }
-  .sense p { color: var(--ink-2); font-weight: 300; max-width: 32ch; }
-
-  /* process */
-  .process .step:first-child { padding-top: 0; }
-  .process .step:last-child { padding-bottom: 0; border-bottom: 0; }
-  .step {
-    display: grid; grid-template-columns: 1fr; gap: 12px 16px;
-    padding: var(--sp-m) 0; border-bottom: 1px solid var(--line);
-  }
-  .step__name { font-size: clamp(1.2rem,2vw,1.7rem); font-weight: 300; letter-spacing: -0.01em; }
-  .step__desc { color: var(--ink-2); max-width: 50ch; }
-  .process__foot { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-top: 24px; }
-
   .cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
   .cta h2 { font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 6vw, 4.6rem); max-width: 18ch; margin: 0 auto var(--sp-m); }
   .btn {
@@ -193,20 +175,6 @@
       <p>A material determines how a space feels every day, and what it still has to say twenty years from now. Oak, natural stone, clay and linen do not age, they mature, and are repaired instead of replaced.</p>
       <p><span class="pull">Sustainability here is not an addition, but the result of choosing well.</span></p>
     </div>
-    <div class="senses">
-      <div class="sense reveal">
-        <span class="sense__label">Temperature</span>
-        <p>Bare feet on cool natural stone on a summer morning. A wooden armrest that does not feel cold in January.</p>
-      </div>
-      <div class="sense reveal d1">
-        <span class="sense__label">Texture</span>
-        <p>The grain of the dining table under your hand, the grit of a clay wall, the open weave of linen between your fingers.</p>
-      </div>
-      <div class="sense reveal d2">
-        <span class="sense__label">Sound</span>
-        <p>Voices that sound softer in a room with heavy linen curtains.</p>
-      </div>
-    </div>
   </section>
 
 
@@ -221,21 +189,7 @@
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section class="shell block process">
-    <div class="block__head reveal">
-      <h2>Method for Design with guidance</h2>
-    </div>
-    <div class="block__body process__list">
-      <div class="step reveal"><span class="step__name">Introduction</span><p class="step__desc">You tell your story: how you use the space, what you need, what you dream of.</p></div>
-      <div class="step reveal"><span class="step__name">Concept</span><p class="step__desc">You receive a clear design vision and layout that feels like yours from the start.</p></div>
-      <div class="step reveal"><span class="step__name">Final design</span><p class="step__desc">You help choose every material and detail, all tuned to who you are.</p></div>
-      <div class="step reveal"><span class="step__name">Execution</span><p class="step__desc">I direct contractors and craftspeople and follow up the site, until it all comes together as intended.</p></div>
-      <div class="step reveal"><span class="step__name">Completion</span><p class="step__desc">You step into a space that is entirely right, checked down to the final detail.</p></div>
-    </div>
-  </section>
-
-<section class="shell cta">
+  <section class="shell cta">
     <h2 class="reveal">From the first conversation to the final detail.</h2>
     <div class="reveal d1"><a href="/en/contact" class="btn">Book an introduction →</a></div>
   </section>

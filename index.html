@@ -159,7 +159,7 @@
       "name": "Hoe verloopt het ontwerpproces?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Het begint met een gesprek bij u ter plaatse. Daarna volgen een concept, het definitieve ontwerp en, als u dat wenst, de begeleiding van de uitvoering tot de oplevering."
+        "text": "Kennismaking: U vertelt uw verhaal: hoe u de ruimte gebruikt, wat u nodig heeft, waar u van droomt. Concept: U ontvangt een heldere ontwerpvisie en lay-out die meteen als de uwe aanvoelt. Definitief ontwerp: U kiest mee elk materiaal en detail, alles afgestemd op wie u bent. Uitvoering: Bij Ontwerp met begeleiding stuur ik aannemers en ambachtslieden aan en volg ik de werf op, tot alles samenvalt zoals bedoeld. Oplevering: U stapt binnen in een ruimte die volledig klopt, nagekeken tot in het laatste detail."
       }
     },
     {
@@ -309,6 +309,8 @@
   .qa[aria-expanded="true"] .qa__icon::after { transform: translateX(-50%) scaleY(0); opacity: 0; }
   .qa__a { overflow: hidden; height: 0; transition: height 0.45s var(--ease); }
   .qa__a-inner { padding-bottom: var(--sp-s); color: var(--ink-2); max-width: 60ch; }
+  .qa__a-inner p + p { margin-top: 1.25em; }
+  .qa__step { display: block; color: var(--ink); }
   .qa__a-inner a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); transition: color 0.35s var(--ease), text-decoration-color 0.35s var(--ease); }
   .qa__a-inner a:hover { color: var(--ink-2); text-decoration-color: var(--ink-2); }
 
@@ -380,7 +382,7 @@
     </a>
 
     <div class="selected__more reveal">
-      <a href="/werk" class="link-line">Bekijk meer werken →</a>
+      <a href="/werk" class="link-line">Bekijk meer →</a>
     </div>
   </section>
 
@@ -414,7 +416,7 @@
       </div>
       <div class="qa reveal">
         <button class="qa__q" aria-expanded="false"><span>Hoe verloopt het ontwerpproces?</span><span class="qa__icon"></span></button>
-        <div class="qa__a"><div class="qa__a-inner">Het begint met een gesprek bij u ter plaatse. Daarna volgen een concept, het definitieve ontwerp en, als u dat wenst, de begeleiding van de uitvoering tot de oplevering.</div></div>
+        <div class="qa__a"><div class="qa__a-inner"><p><span class="qa__step">Kennismaking</span>U vertelt uw verhaal: hoe u de ruimte gebruikt, wat u nodig heeft, waar u van droomt.</p><p><span class="qa__step">Concept</span>U ontvangt een heldere ontwerpvisie en lay-out die meteen als de uwe aanvoelt.</p><p><span class="qa__step">Definitief ontwerp</span>U kiest mee elk materiaal en detail, alles afgestemd op wie u bent.</p><p><span class="qa__step">Uitvoering</span>Bij Ontwerp met begeleiding stuur ik aannemers en ambachtslieden aan en volg ik de werf op, tot alles samenvalt zoals bedoeld.</p><p><span class="qa__step">Oplevering</span>U stapt binnen in een ruimte die volledig klopt, nagekeken tot in het laatste detail.</p></div></div>
       </div>
       <div class="qa reveal">
         <button class="qa__q" aria-expanded="false"><span>Wat is uw stijl?</span><span class="qa__icon"></span></button>

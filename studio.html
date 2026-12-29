@@ -106,24 +106,6 @@
   .portrait, .wide { padding-bottom: var(--sp-xl); }
   .wide-img-credit { display: block; margin-top: 4px; text-align: right; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 
-  /* materiaal: zintuiglijk triptiek */
-  .senses { grid-column: 1 / -1; display: grid; gap: var(--sp-xs); }
-  @media (min-width: 720px) { .senses { grid-template-columns: repeat(3, 1fr); } }
-  .sense { padding: var(--sp-s); border: 1px solid var(--line); background: var(--paper); }
-  .sense__label { display: block; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.66rem; color: var(--ink); margin-bottom: 16px; }
-  .sense p { color: var(--ink-2); font-weight: 300; max-width: 32ch; }
-
-  /* process */
-  .process .step:first-child { padding-top: 0; }
-  .process .step:last-child { padding-bottom: 0; border-bottom: 0; }
-  .step {
-    display: grid; grid-template-columns: 1fr; gap: 12px 16px;
-    padding: var(--sp-m) 0; border-bottom: 1px solid var(--line);
-  }
-  .step__name { font-size: clamp(1.2rem,2vw,1.7rem); font-weight: 300; letter-spacing: -0.01em; }
-  .step__desc { color: var(--ink-2); max-width: 50ch; }
-  .process__foot { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-top: 24px; }
-
   .cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
   .cta h2 { font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 6vw, 4.6rem); max-width: 18ch; margin: 0 auto var(--sp-m); }
   .btn {
@@ -193,20 +175,6 @@
       <p>Een materiaal bepaalt hoe een ruimte elke dag aanvoelt, en wat ze over twintig jaar nog te zeggen heeft. Eik, natuursteen, leem en linnen verouderen niet, ze rijpen, en worden hersteld in plaats van vervangen.</p>
       <p><span class="pull">Duurzaamheid is hier geen toevoeging, maar het gevolg van goed kiezen.</span></p>
     </div>
-    <div class="senses">
-      <div class="sense reveal">
-        <span class="sense__label">Temperatuur</span>
-        <p>Blote voeten op koele natuursteen op een zomerochtend. Een houten armleuning die niet koud aanvoelt in januari.</p>
-      </div>
-      <div class="sense reveal d1">
-        <span class="sense__label">Textuur</span>
-        <p>De nerf van de eettafel onder uw hand, de korrel van een leemmuur, de losse weving van linnen tussen uw vingers.</p>
-      </div>
-      <div class="sense reveal d2">
-        <span class="sense__label">Geluid</span>
-        <p>Stemmen die zachter klinken in een kamer met zware linnen gordijnen.</p>
-      </div>
-    </div>
   </section>
 
 
@@ -221,21 +189,7 @@
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section class="shell block process">
-    <div class="block__head reveal">
-      <h2>Werkwijze van Ontwerp met begeleiding</h2>
-    </div>
-    <div class="block__body process__list">
-      <div class="step reveal"><span class="step__name">Kennismaking</span><p class="step__desc">U vertelt uw verhaal: hoe u de ruimte gebruikt, wat u nodig heeft, waar u van droomt.</p></div>
-      <div class="step reveal"><span class="step__name">Concept</span><p class="step__desc">U ontvangt een heldere ontwerpvisie en lay-out die meteen als de uwe aanvoelt.</p></div>
-      <div class="step reveal"><span class="step__name">Definitief ontwerp</span><p class="step__desc">U kiest mee elk materiaal en detail, alles afgestemd op wie u bent.</p></div>
-      <div class="step reveal"><span class="step__name">Uitvoering</span><p class="step__desc">Ik stuur aannemers en ambachtslieden aan en volg de werf op, tot alles samenvalt zoals bedoeld.</p></div>
-      <div class="step reveal"><span class="step__name">Oplevering</span><p class="step__desc">U stapt binnen in een ruimte die volledig klopt, nagekeken tot in het laatste detail.</p></div>
-    </div>
-  </section>
-
-<section class="shell cta">
+  <section class="shell cta">
     <h2 class="reveal">Van het eerste gesprek tot het laatste detail.</h2>
     <div class="reveal d1"><a href="/contact" class="btn">Plan een kennismaking →</a></div>
   </section>
