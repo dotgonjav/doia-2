@@ -57,9 +57,9 @@
 <script src="analytics.js" defer></script>
 <style>
 .nav__brand{font-size:0.65rem;letter-spacing:0.18em}
-.page-head{padding-top:var(--sp-head);padding-bottom:var(--sp-m);border-bottom:1px solid var(--line);display:grid;gap:16px}
+.page-head{padding-top:var(--sp-head);padding-bottom: var(--sp-l);display:grid;gap:16px}
 .page-head .lead{color:var(--ink-2)}
-.legal-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-l);padding-block:var(--sp-xl)}
+.legal-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-l);padding-block:0 var(--sp-xl)}
 @media (min-width:860px){.legal-layout{grid-template-columns:220px minmax(0,1fr);align-items:start}}
 .toc{display:flex;flex-direction:column}
 @media (min-width:860px){.toc{position:sticky;top:80px}}
@@ -67,7 +67,7 @@
 .toc a{display:block;font-family:var(--mono);font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);padding:8px 0;border-top:1px solid var(--line);line-height:1.3;transition:color 0.3s var(--ease)}
 .toc a:hover{color:var(--ink)}
 .legal{max-width:68ch}
-.legal h2{font-weight:300;font-size:clamp(1.1rem,2vw,1.45rem);letter-spacing:-0.01em;margin-top:var(--sp-m);margin-bottom:16px;padding-top:var(--sp-m);border-top:1px solid var(--line);scroll-margin-top:90px}
+.legal h2{font-weight:300;font-size:clamp(1.1rem,2vw,1.45rem);letter-spacing:-0.01em;margin-top:var(--sp-m);margin-bottom:16px;padding-top: 0;scroll-margin-top:90px}
 .legal p{color:var(--ink-2);margin-bottom:1.1em;text-wrap:pretty}
 .legal p strong{font-weight:500;color:var(--ink)}
 .legal ul{margin:0 0 1.1em 0;padding-left:1.4em}
@@ -94,7 +94,6 @@
 </nav>
 <main>
 <header class="shell page-head">
-<p class="eyebrow reveal is-visible">Juridisch</p>
 <h1 class="h-display reveal is-visible d1">Algemene voorwaarden</h1>
 </header>
 <div class="shell legal-layout">

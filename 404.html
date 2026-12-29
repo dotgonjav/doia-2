@@ -4,6 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Pagina niet gevonden | Studio DOIA</title>
+<script>
+  // GitHub Pages kent maar één foutpagina: op adressen onder /en/ verschijnt ze in het Engels
+  if (/^\/en(\/|$)/.test(location.pathname)) { document.documentElement.lang = 'en'; document.title = 'Page not found | Studio DOIA'; }
+</script>
 <meta name="description" content="Deze pagina bestaat niet of is verplaatst. Ga terug naar de homepage van Studio DOIA." />
 <meta name="robots" content="noindex, follow" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -54,22 +58,22 @@
 <body>
 
 <nav class="nav">
-  <a href="/" class="nav__brand">Studio DOIA</a>
+  <a href="/" data-en-href="/en/" class="nav__brand">Studio DOIA</a>
   <div class="nav__menu">
-    <a href="/werk">Werk</a>
-    <a href="/studio">Studio</a>
-    <a href="/contact">Contact</a>
+    <a href="/werk" data-en-href="/en/work" data-en="Work">Werk</a>
+    <a href="/studio" data-en-href="/en/studio">Studio</a>
+    <a href="/contact" data-en-href="/en/contact">Contact</a>
   </div>
 </nav>
 
 <main class="shell nf">
-  <span class="nf__code">404, niet gevonden</span>
-  <h1 class="nf__title">Deze pagina bestaat niet (meer).</h1>
-  <p class="nf__sub">Misschien is de link verouderd. Keer terug naar het werk of neem gerust contact op.</p>
+  <span class="nf__code" data-en="404, not found">404, niet gevonden</span>
+  <h1 class="nf__title" data-en="This page does not exist (any more).">Deze pagina bestaat niet (meer).</h1>
+  <p class="nf__sub" data-en="The link may be out of date. Return to the work or feel free to get in touch.">Misschien is de link verouderd. Keer terug naar het werk of neem gerust contact op.</p>
   <div class="nf__links">
-    <a href="/" class="link-line">Naar de homepagina →</a>
-    <a href="/werk" class="link-line">Bekijk het werk →</a>
-    <a href="/contact" class="link-line">Plan een kennismaking →</a>
+    <a href="/" data-en-href="/en/" data-en="To the homepage →" class="link-line">Naar de homepagina →</a>
+    <a href="/werk" data-en-href="/en/work" data-en="View the work →" class="link-line">Bekijk het werk →</a>
+    <a href="/contact" data-en-href="/en/contact" data-en="Book an introduction →" class="link-line">Plan een kennismaking →</a>
   </div>
 </main>
 
@@ -77,25 +81,31 @@
   <div class="footer__brand">Studio DOIA</div>
   <div class="footer__col">
     <h4>Studio</h4>
-    <p>Heidijk 17<br />B-2860 Sint-Katelijne-Waver<br />België</p>
+    <p>Heidijk 17<br />B-2860 Sint-Katelijne-Waver<br /><span data-en="Belgium">België</span></p>
     <a href="mailto:hello@doia.be">hello@doia.be</a>
     <a href="tel:+32456870441">+32 4 56 87 04 41</a>
   </div>
   <div class="footer__col">
-    <h4>Pagina's</h4>
-    <a href="/werk">Werk</a>
-    <a href="/studio">Studio</a>
-    <a href="/contact">Contact</a>
-    <a href="/blog">Blog</a>
+    <h4 data-en="Pages">Pagina's</h4>
+    <a href="/werk" data-en-href="/en/work" data-en="Work">Werk</a>
+    <a href="/studio" data-en-href="/en/studio">Studio</a>
+    <a href="/contact" data-en-href="/en/contact">Contact</a>
+    <a href="/blog" data-en-href="/en/blog">Blog</a>
     <a href="https://www.instagram.com/studiodoia" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.linkedin.com/company/studiodoia" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <div class="footer__bottom">
-    <span>© 2026 Studio DOIA. Alle rechten voorbehouden.</span>
-    <span>BTW BE0735 512 495</span>
+    <span data-en="© 2026 Studio DOIA. All rights reserved.">© 2026 Studio DOIA. Alle rechten voorbehouden.</span>
+    <span data-en="VAT BE0735 512 495">BTW BE0735 512 495</span>
   </div>
 </footer>
 
+<script>
+  if (document.documentElement.lang === 'en') {
+    document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.getAttribute('data-en'); });
+    document.querySelectorAll('[data-en-href]').forEach(function (e) { e.setAttribute('href', e.getAttribute('data-en-href')); });
+  }
+</script>
 <script src="/app.js"></script>
 </body>
 </html>

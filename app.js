@@ -55,7 +55,7 @@
     if (!nav) return;
     var t = null, IDLE = 2600;
     function hideIfIdle() {
-      if (window.scrollY > 8 || nav.matches(':hover') || nav.contains(document.activeElement)) return;
+      if (nav.classList.contains('is-open') || window.scrollY > 8 || nav.matches(':hover') || nav.contains(document.activeElement)) return;
       nav.classList.remove('is-shown');
     }
     function show() {
@@ -70,7 +70,36 @@
     if (window.scrollY > 8) nav.classList.add('is-shown');
   }
 
+  // ---- menuknop op gsm: drie strepen, opent een schermvullend menu ----
+  function initMenu() {
+    var nav = document.querySelector('.nav'), menu = nav && nav.querySelector('.nav__menu');
+    if (!menu) return;
+    var en = (document.documentElement.lang || 'nl').slice(0, 2) === 'en';
+    var small = matchMedia('(max-width: 720px)');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'nav__menu-toggle';
+    b.innerHTML = '<span></span><span></span><span></span>';
+    menu.id = menu.id || 'nav-menu';
+    b.setAttribute('aria-controls', menu.id);
+    nav.insertBefore(b, menu);
+    nav.classList.add('has-toggle');
+    function set(open) {
+      nav.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Menu sluiten') : (en ? 'Open menu' : 'Menu openen'));
+      document.querySelectorAll('main, footer, header').forEach(function (el) { el.inert = open; });
+      if (open) nav.classList.add('is-shown');
+    }
+    set(false);
+    b.addEventListener('click', function () { set(!nav.classList.contains('is-open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); b.focus(); } });
+    function onChange() { if (!small.matches) set(false); }
+    if (small.addEventListener) small.addEventListener('change', onChange); else small.addListener(onChange);
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { initReveal(); initNav(); initNavReveal(); initHero(); });
-  } else { initReveal(); initNav(); initNavReveal(); initHero(); }
+    document.addEventListener('DOMContentLoaded', function () { initReveal(); initNav(); initNavReveal(); initMenu(); initHero(); });
+  } else { initReveal(); initNav(); initNavReveal(); initMenu(); initHero(); }
 })();

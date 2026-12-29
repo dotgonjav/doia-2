@@ -57,10 +57,10 @@
 <script src="analytics.js" defer></script>
 <style>
   .nav__brand { font-size: 0.65rem; letter-spacing: 0.18em; }
-  .page-head { padding-top: var(--sp-head); padding-bottom: var(--sp-m); border-bottom: 1px solid var(--line); }
+  .page-head { padding-top: var(--sp-head); padding-bottom: var(--sp-l); }
   .legal-layout {
     display: grid; grid-template-columns: 1fr; gap: var(--sp-l);
-    padding-block: var(--sp-xl);
+    padding-block: 0 var(--sp-xl);
   }
   @media (min-width: 860px) { .legal-layout { grid-template-columns: 200px 1fr; align-items: start; } }
   .toc { display: flex; flex-direction: column; gap: 0; }
@@ -76,7 +76,7 @@
   .legal h2 {
     font-weight: 300; font-size: clamp(1.1rem, 2vw, 1.45rem); letter-spacing: -0.01em;
     margin-top: var(--sp-m); margin-bottom: 16px;
-    padding-top: var(--sp-m); border-top: 1px solid var(--line);
+    padding-top: 0;
     scroll-margin-top: 90px;
   }
   .legal h2:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
@@ -99,8 +99,7 @@
 </nav>
 <main>
   <header class="shell page-head">
-    <p class="eyebrow reveal">Juridisch</p>
-    <h1 class="h-display reveal d1 u-mt-16">Privacybeleid</h1>
+    <h1 class="h-display reveal d1">Privacybeleid</h1>
   </header>
   <div class="shell legal-layout">
     <nav class="toc reveal" aria-label="Inhoudsopgave">

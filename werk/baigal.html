@@ -102,7 +102,7 @@
   @media (max-width: 600px) { .proj-hero__scroll { display: none; } }
 
   /* specs */
-  .specs { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: var(--sp-m); }
+  .specs { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: var(--sp-xl); }
   @media (min-width: 700px) { .specs { grid-template-columns: repeat(4,1fr); } }
   .specs div { background: var(--paper); padding: var(--sp-s); }
   .specs .k { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
@@ -125,15 +125,14 @@
   .cap { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-top: 8px; }
 
   /* materials note */
-  .note { border-top: 1px solid var(--line); padding-block: var(--sp-xl); display: grid; gap: var(--sp-m); }
-  @media (min-width: 860px) { .note { grid-template-columns: 0.9fr 1.1fr; } }
+  .note { padding-block: var(--sp-xl); display: grid; gap: var(--sp-m); padding-top: 0; }
+  @media (min-width: 860px) { .note { grid-template-columns: 1fr 1fr; align-items: start; } }
   .note p { color: var(--ink-2); max-width: 54ch; margin-bottom: 1.25em; }
   .note p:last-child { margin-bottom: 0; }
 
   /* prev/next */
-  .proj-cta { border-top: 1px solid var(--line); padding-block: var(--sp-xl); display: grid; gap: var(--sp-s); }
-  .proj-cta > p { font-weight: 300; letter-spacing: -0.01em; font-size: clamp(1.5rem,3vw,2.3rem); line-height: 1.12; max-width: 22ch; }
-  .proj-cta__actions { display: flex; align-items: center; gap: var(--sp-s); flex-wrap: wrap; }
+  .proj-cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
+  .proj-cta h2 { text-wrap: balance; font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 6vw, 4.6rem); max-width: 18ch; margin: 0 auto var(--sp-m); }
   .btn {
     display: inline-flex; align-items: center; gap: 12px;
     background: var(--ink); color: var(--paper);
@@ -142,24 +141,6 @@
     transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), gap 0.4s var(--ease);
   }
   .btn:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); gap: 24px; }
-  .proj-nav {
-    display: grid; grid-template-columns: 1fr auto 1fr;
-    align-items: center; gap: 16px;
-    padding-block: var(--sp-xl);
-    border-top: 1px solid var(--line);
-  }
-  .proj-nav__link {
-    display: flex; flex-direction: column; gap: 8px;
-    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.64rem;
-    color: var(--ink-3); transition: color 0.35s var(--ease);
-  }
-  .proj-nav__link:hover { color: var(--ink); }
-  .proj-nav__link .title { transition: color 0.35s var(--ease); }
-  .proj-nav__link:hover .title { color: var(--ink-2); }
-  .proj-nav__link .title { font-family: var(--sans); font-size: clamp(1rem,1.6vw,1.3rem); font-weight: 300; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
-  .proj-nav__link.next { text-align: right; }
-  .proj-nav__back { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); text-align: center; transition: color 0.35s var(--ease); }
-  .proj-nav__back:hover { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -196,7 +177,7 @@
 
     <div class="proj-intro">
       <div class="reveal">
-        <p class="eyebrow u-mb-16">Over het project</p>
+        <h2 class="h-sec">Over het project</h2>
       </div>
       <div class="reveal d1">
         <p>Op de linkeroever, waar stad en natuur elkaar net raken, wilde een koppel een plek om zich echt terug te trekken zonder de stad te verlaten. Baigal is opgebouwd uit afgedankte scheepscontainers en binnenin teruggebracht tot drie materialen: gezwart hout, rood travertijn en kalk.</p>
@@ -210,17 +191,12 @@
     <div class="reveal">
       <div class="frame g-full"><img src="../images/baigal-01.jpg" alt="Bureau en lavabo in rood travertijn onder een groot raam" loading="lazy" /></div>
     </div>
-    <div class="g-trio">
+    <div class="g-pair">
       <div class="reveal"><div class="frame"><img src="../images/baigal-05.jpg" alt="Bed onder het raam, wanden in gezwart hout" loading="lazy" /></div></div>
       <div class="reveal d1"><div class="frame"><img src="../images/baigal-03.jpg" alt="Hoekbank in rood travertijn met rieten stoel" loading="lazy" /></div></div>
-      <div class="reveal d2"><div class="frame"><img src="../images/baigal-04.jpg" alt="Bureau in rood travertijn voor het raam" loading="lazy" /></div></div>
     </div>
     <div class="reveal">
       <div class="frame g-full"><img src="../images/baigal-06.jpg" alt="Gang met vensterbank in travertijn, doorkijk naar de lavabo" loading="lazy" /></div>
-    </div>
-    <div class="g-pair">
-      <div class="reveal"><div class="frame"><img src="../images/baigal-07.jpg" alt="Doorkijk langs de vensterbank naar de lavabo" loading="lazy" /></div></div>
-      <div class="reveal d1"><div class="frame"><img src="../images/baigal-08.jpg" alt="Lavabo in rood travertijn tussen gezwart hout" loading="lazy" /></div></div>
     </div>
     <div class="reveal">
       <div class="frame g-full"><img src="../images/baigal-09.jpg" alt="Lavabo in rood travertijn naast de douche" loading="lazy" /></div>
@@ -228,31 +204,16 @@
   </section>
 
   <section class="shell note">
-    <div class="reveal"><p class="eyebrow">Over de materialen</p></div>
+    <div class="reveal"><h2 class="h-sec">Over de materialen</h2></div>
     <div class="reveal d1">
       <p>Verticaal geplaatst, gezwart hout, in de geest van shou sugi ban, bekleedt wanden en de ingebouwde meubels, en zet de rustige, ingetogen toon van het verblijf. Daartegenover staat rood travertijn, vurig en energiek: het contrast is bewust scherp.</p>
       <p>Dat contrast heeft een functie. Waar het hout de ruimte laat rusten, duidt de steen aan wat er gebeurt: werkblad, lavabo, spatwand. Linnen kussens verzachten het geheel.</p>
     </div>
   </section>
 
-  <nav class="shell proj-nav" aria-label="Projectnavigatie">
-    <a href="/werk/shar" class="proj-nav__link prev">
-      <span>← Vorig project</span>
-      <span class="title">Shar</span>
-    </a>
-    <a href="/werk" class="proj-nav__back">Terug naar overzicht</a>
-    <a href="/werk/ger" class="proj-nav__link next">
-      <span>Volgend project →</span>
-      <span class="title">Ger</span>
-    </a>
-  </nav>
-
   <section class="shell proj-cta">
-    <p class="reveal">Een eigen ruimte in gedachten?</p>
-    <div class="proj-cta__actions reveal d1">
-      <a href="/contact" class="btn">Plan een kennismaking →</a>
-      <a href="/studio" class="link-line">Lees hoe ik werk →</a>
-    </div>
+    <h2 class="reveal">Een eigen ruimte in gedachten?</h2>
+    <div class="reveal d1"><a href="/contact" class="btn">Plan een kennismaking →</a></div>
   </section>
 </main>
 

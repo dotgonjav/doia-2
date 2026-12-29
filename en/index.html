@@ -247,7 +247,7 @@
 
   /* ethos */
   .ethos { display: grid; gap: var(--sp-m); padding-block: var(--sp-xl); }
-  @media (min-width: 880px) { .ethos { grid-template-columns: 0.9fr 1.1fr; align-items: start; } }
+  @media (min-width: 880px) { .ethos { grid-template-columns: 1fr 1fr; align-items: start; } }
   .ethos__body p { color: var(--ink-2); margin-bottom: 1.25em; max-width: 56ch; }
   .ethos__body p:last-of-type { margin-bottom: 0; }
   .ethos__body .pull { color: var(--ink); font-weight: 400; }
@@ -263,10 +263,10 @@
   .proj-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
   .proj-meta__title { font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 300; letter-spacing: -0.01em; }
   .proj-meta__tags { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); text-align: right; }
-  .selected__more { display: flex; justify-content: flex-start; margin-top: var(--sp-l); }
+  .selected__more { display: flex; justify-content: flex-start; margin-top: var(--sp-m); }
 
   /* services */
-  .services { padding-block: var(--sp-xl); border-top: 1px solid var(--line); }
+  .services { padding-block: var(--sp-xl); padding-top: 0; }
   .services__list { display: grid; grid-template-columns: 1fr; gap: var(--sp-s); }
   @media (min-width: 820px) { .services__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; } .services__list .svc { grid-row: span 3; grid-template-rows: subgrid; } }
   .svc {
@@ -274,14 +274,11 @@
     padding: var(--sp-m); border: 1px solid var(--line); background: var(--paper);
     transition: border-color 0.5s var(--ease), background 0.5s var(--ease);
   }
-  .svc__head { display: grid; gap: var(--sp-s); padding-bottom: var(--sp-s); border-bottom: 1px solid var(--line); }
+  .svc__head { display: grid; grid-template-rows: 1fr auto; gap: var(--sp-s); padding-bottom: var(--sp-s); border-bottom: 1px solid var(--line); }
   .svc:hover { border-color: var(--ink-3); background: var(--paper-2); }
-  .svc:hover .svc__no { color: var(--ink); }
-  .svc__no { transition: color 0.5s var(--ease); }
   .svc__cta { display: inline-flex; gap: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68rem; color: var(--ink); transition: gap 0.4s var(--ease), color 0.4s var(--ease); }
   .svc:hover .svc__cta { gap: 16px; color: var(--ink); }
-  .svc__no { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--ink-3); text-transform: uppercase; }
-  .svc__name { font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 300; letter-spacing: -0.01em; }
+  .svc__name { line-height: 1.2; font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 300; letter-spacing: -0.01em; }
   .svc__desc { color: var(--ink-2); max-width: 46ch; }
   .svc__price {
     font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em;
@@ -290,8 +287,12 @@
   .svc__fee { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
 
   /* faq */
-  .faq { padding-block: var(--sp-xl); border-top: 1px solid var(--line); }
-  .faq__list { border-top: 1px solid var(--line); margin-top: var(--sp-m); }
+  .faq { padding-block: var(--sp-xl); padding-top: 0; }
+  .faq { display: grid; gap: var(--sp-m); }
+  @media (min-width: 860px) { .faq { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .faq .section-head { margin-bottom: 0; }
+  .faq__list .qa:first-child .qa__q { padding-top: 0; }
+  .faq__list { min-width: 0; }
   .qa { border-bottom: 1px solid var(--line); }
   .qa__q {
     width: 100%; background: none; border: 0; cursor: pointer; text-align: left;
@@ -312,7 +313,7 @@
   .qa__a-inner a:hover { color: var(--ink-2); text-decoration-color: var(--ink-2); }
 
   /* CTA */
-  .cta { padding-block: var(--sp-xl); border-top: 1px solid var(--line); text-align: center; }
+  .cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
   .cta h2 { font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 6vw, 4.6rem); max-width: 18ch; margin: 0 auto var(--sp-m); }
   .btn {
     display: inline-flex; align-items: center; gap: 12px;
@@ -343,7 +344,7 @@
 <header class="hero">
   <div class="frame">
     <div class="hero__slide is-active"><img src="../images/baigal-01.jpg" alt="Baigal, desk and basin in red travertine beneath a large window" loading="eager" fetchpriority="high" /></div>
-    <div class="hero__slide"><img src="../images/ger-01.jpg" alt="Ger, dining and lounge before windows overlooking the landscape" loading="lazy" /></div>
+    <div class="hero__slide"><img src="../images/ger-02.jpg" alt="Ger, seating area with white sofa and blue painting" loading="lazy" /></div>
     <div class="hero__slide"><img src="../images/ger-03.jpg" alt="Ger, kitchen island in pale travertine" loading="lazy" /></div>
   </div>
   <div class="hero__scrim"></div>
@@ -357,20 +358,19 @@
   <!-- ETHOS -->
   <section class="shell ethos">
     <div class="reveal">
-      <p class="eyebrow">Ethos</p>
-      <h2 class="h-lg u-mt-16" style="max-width: 18ch;">Inspired by nature and ritual.</h2>
+      <h2 class="h-sec">Inspired by nature and ritual.</h2>
     </div>
     <div class="ethos__body reveal d1">
       <p><span class="pull">Your space is designed around who you are.</span> Nature provides the material and the light; your rituals, how you wake, cook, receive and come to rest, provide the form.</p>
       <p>Whether it is your home, an office, a shop or a place for guests: you work directly with one interior architect. The result feels personal, is timeless and is made to last.</p>
-      <a href="/en/studio" class="link-line u-mt-32">About the studio →</a>
+      <a href="/en/studio" class="link-line u-mt-32" aria-label="Read more about the studio">Read more →</a>
     </div>
   </section>
 
   <!-- SELECTED WORK -->
   <section class="shell selected">
     <div class="section-head reveal">
-      <h2 class="eyebrow">Selected work</h2>
+      <h2 class="h-sec">Selected work</h2>
     </div>
 
     <a href="/en/work/baigal" class="feat reveal">
@@ -380,24 +380,24 @@
     </a>
 
     <div class="selected__more reveal">
-      <a href="/en/work" class="link-line">View the work →</a>
+      <a href="/en/work" class="link-line">View more work →</a>
     </div>
   </section>
 
   <!-- SERVICES -->
   <section class="shell services">
     <div class="section-head reveal">
-      <h2 class="eyebrow">Services</h2>
+      <h2 class="h-sec">Services</h2>
     </div>
     <div class="services__list">
       <a class="svc reveal" href="/en/contact">
-        <div class="svc__head"><span class="svc__no">01</span><span class="svc__name">Introduction</span><span class="svc__fee">No obligation</span></div>
+        <div class="svc__head"><span class="svc__name">Introduction</span><span class="svc__fee">No obligation</span></div>
         <p class="svc__desc">Every project starts with a first conversation. You tell me about your interior project, renovation or design question, and I explain how I work. You then receive a tailored quote for Design or Design with guidance.</p><span class="svc__cta">Book an introduction →</span></a>
       <a class="svc reveal d1" href="/en/contact?dienst=ontwerp">
-        <div class="svc__head"><span class="svc__no">02</span><span class="svc__name">Design</span><span class="svc__fee">Price on quotation</span></div>
+        <div class="svc__head"><span class="svc__name">Design</span><span class="svc__fee">Price on quotation</span></div>
         <p class="svc__desc">Based on the survey I develop a complete concept: plans of the existing and new situation, sections, 3D visualisations, a material and colour plan and a lighting plan. Two rounds of revision are included.</p><span class="svc__cta">Book an introduction →</span></a>
       <a class="svc reveal d2" href="/en/contact?dienst=begeleiding">
-        <div class="svc__head"><span class="svc__no">03</span><span class="svc__name">Design with guidance</span><span class="svc__fee">Price on quotation</span></div>
+        <div class="svc__head"><span class="svc__name">Design with guidance</span><span class="svc__fee">Price on quotation</span></div>
         <p class="svc__desc">Everything from Design, plus a bill of quantities and the tender: I compare the quotes and follow up the site through to completion, in close cooperation with an experienced contractor or site manager.</p><span class="svc__cta">Book an introduction →</span></a>
     </div>
   </section>
@@ -405,7 +405,7 @@
   <!-- FAQ -->
   <section class="shell faq">
     <div class="section-head reveal">
-      <h2 class="eyebrow">Frequently asked questions</h2>
+      <h2 class="h-sec">Frequently asked questions</h2>
     </div>
     <div class="faq__list">
       <div class="qa reveal">
@@ -434,7 +434,7 @@
   <!-- CTA -->
   <section class="shell cta">
     <h2 class="reveal">From the first conversation to the final detail.</h2>
-    <div class="reveal d1"><a href="/en/contact" class="btn">Arrange an introduction →</a></div>
+    <div class="reveal d1"><a href="/en/contact" class="btn">Book an introduction →</a></div>
   </section>
 </main>
 

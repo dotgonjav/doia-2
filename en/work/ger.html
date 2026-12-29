@@ -14,12 +14,12 @@
 <meta property="og:title" content="Ger — Residential Interior Concept | Studio DOIA" />
 <meta property="og:description" content="An Antwerp home in pale travertine, smoked oak and lime plaster, from living space and kitchen to bedroom, bathroom and entrance." />
 <meta property="og:url" content="https://doia.be/en/work/ger" />
-<meta property="og:image" content="https://doia.be/images/ger-01.jpg" />
+<meta property="og:image" content="https://doia.be/images/ger-02.jpg" />
 <meta property="og:locale" content="en_BE" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Ger — Residential Interior Concept | Studio DOIA" />
 <meta name="twitter:description" content="An Antwerp home in pale travertine, smoked oak and lime plaster, from living space and kitchen to bedroom, bathroom and entrance." />
-<meta name="twitter:image" content="https://doia.be/images/ger-01.jpg" />
+<meta name="twitter:image" content="https://doia.be/images/ger-02.jpg" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -31,7 +31,7 @@
   "@type": "CreativeWork",
   "name": "Ger",
   "description": "An Antwerp home in pale travertine, smoked oak and lime plaster, from living space and kitchen to bedroom, bathroom and entrance.",
-  "image": "https://doia.be/images/ger-01.jpg",
+  "image": "https://doia.be/images/ger-02.jpg",
   "creator": {
     "@id": "https://doia.be/#studio"
   },
@@ -102,7 +102,7 @@
   @media (max-width: 600px) { .proj-hero__scroll { display: none; } }
 
   /* specs */
-  .specs { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: var(--sp-m); }
+  .specs { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: var(--sp-xl); }
   @media (min-width: 700px) { .specs { grid-template-columns: repeat(4,1fr); } }
   .specs div { background: var(--paper); padding: var(--sp-s); }
   .specs .k { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
@@ -125,15 +125,14 @@
   .cap { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-top: 8px; }
 
   /* materials note */
-  .note { border-top: 1px solid var(--line); padding-block: var(--sp-xl); display: grid; gap: var(--sp-m); }
-  @media (min-width: 860px) { .note { grid-template-columns: 0.9fr 1.1fr; } }
+  .note { padding-block: var(--sp-xl); display: grid; gap: var(--sp-m); padding-top: 0; }
+  @media (min-width: 860px) { .note { grid-template-columns: 1fr 1fr; align-items: start; } }
   .note p { color: var(--ink-2); max-width: 54ch; margin-bottom: 1.25em; }
   .note p:last-child { margin-bottom: 0; }
 
   /* prev/next */
-  .proj-cta { border-top: 1px solid var(--line); padding-block: var(--sp-xl); display: grid; gap: var(--sp-s); }
-  .proj-cta > p { font-weight: 300; letter-spacing: -0.01em; font-size: clamp(1.5rem,3vw,2.3rem); line-height: 1.12; max-width: 22ch; }
-  .proj-cta__actions { display: flex; align-items: center; gap: var(--sp-s); flex-wrap: wrap; }
+  .proj-cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
+  .proj-cta h2 { text-wrap: balance; font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 6vw, 4.6rem); max-width: 18ch; margin: 0 auto var(--sp-m); }
   .btn {
     display: inline-flex; align-items: center; gap: 12px;
     background: var(--ink); color: var(--paper);
@@ -142,24 +141,6 @@
     transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), gap 0.4s var(--ease);
   }
   .btn:hover { background: var(--paper); border-color: var(--ink); color: var(--ink); gap: 24px; }
-  .proj-nav {
-    display: grid; grid-template-columns: 1fr auto 1fr;
-    align-items: center; gap: 16px;
-    padding-block: var(--sp-xl);
-    border-top: 1px solid var(--line);
-  }
-  .proj-nav__link {
-    display: flex; flex-direction: column; gap: 8px;
-    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.64rem;
-    color: var(--ink-3); transition: color 0.35s var(--ease); text-decoration: none;
-  }
-  .proj-nav__link:hover { color: var(--ink); }
-  .proj-nav__link .title { transition: color 0.35s var(--ease); }
-  .proj-nav__link:hover .title { color: var(--ink-2); }
-  .proj-nav__link .title { font-family: var(--sans); font-size: clamp(1rem,1.6vw,1.3rem); font-weight: 300; letter-spacing: -0.01em; text-transform: none; color: var(--ink); }
-  .proj-nav__link.next { text-align: right; }
-  .proj-nav__back { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); text-align: center; transition: color 0.35s var(--ease); text-decoration: none; }
-  .proj-nav__back:hover { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -176,7 +157,7 @@
 
 <header class="proj-hero" data-screen-label="Ger, hero">
   <div class="frame">
-    <img src="../../images/ger-01.jpg" alt="Ger, lounge and dining before floor-to-ceiling windows overlooking the landscape" loading="eager" fetchpriority="high" />
+    <img src="../../images/ger-02.jpg" alt="Ger, seating area with white sofa and blue painting on a lime plaster wall" loading="eager" fetchpriority="high" />
   </div>
   <div class="proj-hero__scrim"></div>
   <div class="proj-hero__cap">
@@ -196,7 +177,7 @@
 
     <div class="proj-intro">
       <div class="reveal">
-        <p class="eyebrow u-mb-16">About the project</p>
+        <h2 class="h-sec">About the project</h2>
       </div>
       <div class="reveal d1">
         <p>A family wanted a home in which every room feels equally calm, from the entrance to the bathroom. The starting point lay in the ger itself: the nomadic tent where everything happens around a fixed centre. Here that centre is the living space, with kitchen, dining and lounge along the windows. The other rooms speak the same language.</p>
@@ -208,31 +189,23 @@
 
   <section class="shell gallery">
     <div class="reveal">
-      <div class="frame g-full"><img src="../../images/ger-02.jpg" alt="Lounge, frontal view, blue painting above the sofa, cane bench by the window" loading="lazy" /></div>
+      <div class="frame g-full"><img src="../../images/ger-03.jpg" alt="Kitchen, frontal view, with pale travertine island and tall smoked oak cabinets" loading="lazy" /></div>
     </div>
     <div class="g-pair">
       <div class="reveal"><div class="frame"><img src="../../images/ger-06.jpg" alt="Dining table with black spindle chairs and arc lamp before a green painting" loading="lazy" /></div></div>
       <div class="reveal d1"><div class="frame"><img src="../../images/ger-09.jpg" alt="Lounge seen at an angle from the side, blue painting above the sofa and light from the window" loading="lazy" /></div></div>
     </div>
     <div class="reveal">
-      <div class="frame g-full"><img src="../../images/ger-03.jpg" alt="Kitchen, frontal view, with pale travertine island and tall smoked oak cabinets" loading="lazy" /></div>
-    </div>
-    <div class="g-pair">
-      <div class="reveal"><div class="frame"><img src="../../images/ger-05.jpg" alt="Travertine island with tap in front of the smoked oak cabinet wall" loading="lazy" /></div></div>
-      <div class="reveal d1"><div class="frame"><img src="../../images/ger-10.jpg" alt="Travertine island looking towards the green painting and dining table" loading="lazy" /></div></div>
-    </div>
-    <div class="reveal">
       <div class="frame g-full"><img src="../../images/ger-04.jpg" alt="Bedroom with dark oak display cabinet and linen curtains" loading="lazy" /></div>
     </div>
-    <div class="g-trio">
-      <div class="reveal"><div class="frame"><img src="../../images/ger-11.jpg" alt="Bedroom with armchair and wooden stool before windows with linen curtains, striped rug and dark oak shelving wall" loading="lazy" /></div></div>
-      <div class="reveal d1"><div class="frame"><img src="../../images/ger-08.jpg" alt="Bathroom with travertine vanity beneath a skylight" loading="lazy" /></div></div>
-      <div class="reveal d2"><div class="frame"><img src="../../images/ger-07.jpg" alt="Entrance with black and white artwork and dark oak bench" loading="lazy" /></div></div>
+    <div class="g-pair">
+      <div class="reveal"><div class="frame"><img src="../../images/ger-08.jpg" alt="Bathroom with travertine vanity beneath a skylight" loading="lazy" /></div></div>
+      <div class="reveal d1"><div class="frame"><img src="../../images/ger-07.jpg" alt="Entrance with black and white artwork and dark oak bench" loading="lazy" /></div></div>
     </div>
   </section>
 
   <section class="shell note">
-    <div class="reveal"><p class="eyebrow">About the materials</p></div>
+    <div class="reveal"><h2 class="h-sec">About the materials</h2></div>
     <div class="reveal d1">
       <p>Walls and ceilings are finished in lime plaster, light and matte, with a clouded texture that spreads the daylight softly. The floor is in wide oak planks, in a warm grey-brown tone, and runs without interruption through the home.</p>
       <p>The travertine is pale and vein-cut, so its natural veins run as fine horizontal lines across island, worktop and splashback. Against it stands the smoked oak of the tall cabinets: a calm, almost black plane that anchors the kitchen. A curved tap in brushed steel is the only metal on the island.</p>
@@ -240,24 +213,9 @@
     </div>
   </section>
 
-  <nav class="shell proj-nav" aria-label="Project navigation">
-    <a href="/en/work/baigal" class="proj-nav__link prev">
-      <span>← Previous project</span>
-      <span class="title">Baigal</span>
-    </a>
-    <a href="/en/work" class="proj-nav__back">Back to overview</a>
-    <a href="/en/work/shar" class="proj-nav__link next">
-      <span>Next project →</span>
-      <span class="title">Shar</span>
-    </a>
-  </nav>
-
   <section class="shell proj-cta">
-    <p class="reveal">A space of your own in mind?</p>
-    <div class="proj-cta__actions reveal d1">
-      <a href="/en/contact" class="btn">Arrange an introduction →</a>
-      <a href="/en/studio" class="link-line">Read how I work →</a>
-    </div>
+    <h2 class="reveal">A space of your own in mind?</h2>
+    <div class="reveal d1"><a href="/en/contact" class="btn">Book an introduction →</a></div>
   </section>
 </main>
 
