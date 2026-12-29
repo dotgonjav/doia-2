@@ -136,15 +136,16 @@
   .form__row { display: grid; gap: 24px; }
   @media (min-width: 560px) { .form__row { grid-template-columns: 1fr 1fr; } }
   .field { display: grid; gap: 8px; }
-  .field label { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.62rem; color: var(--ink-3); }
+  .field label { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.62rem; color: var(--ink-2); }
   .field label .req { color: var(--ink); }
   .field input, .field textarea, .field select {
-    background: transparent; border: 0; border-bottom: 1px solid var(--line-2);
+    width: 100%; background: transparent; border: 1px solid var(--ink-3);
     font-family: var(--sans); font-weight: 300; font-size: 1.05rem; color: var(--ink);
-    padding: 8px 0; outline: none; border-radius: 0;
+    padding: 12px 16px; outline: none; border-radius: 0;
     transition: border-color 0.4s var(--ease);
   }
   .field textarea { resize: vertical; min-height: 96px; }
+  .field input:hover, .field textarea:hover, .field select:hover { border-color: var(--ink-2); }
   .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--ink); }
   .field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
   .field.invalid input, .field.invalid textarea, .field.invalid select { border-color: #9a3b2e; }
@@ -174,11 +175,10 @@
 
   /* wizard */
   .wiz [hidden] { display: none !important; }
-  .tel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: end; }
-  .tel select { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; padding-right: 4px; cursor: pointer; }
+  .tel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: stretch; }
+  .tel select { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; padding: 12px 8px 12px 12px; cursor: pointer; }
   .wiz { display: grid; gap: var(--sp-m); }
   .wiz__top { display: grid; gap: 12px; }
-  .wiz__count { color: var(--ink-3); }
   .wiz__bar { height: 1px; background: var(--line); overflow: hidden; }
   .wiz__bar span { display: block; height: 100%; width: 0; background: var(--ink); transition: width 0.6s var(--ease); }
   .wiz__stage { display: grid; gap: var(--sp-s); animation: wizIn 0.5s var(--ease); }
@@ -198,12 +198,16 @@
   .opt__s { font-size: 0.84rem; color: var(--ink-2); line-height: 1.4; }
   .opt[aria-pressed="true"] .opt__s { color: var(--line); }
   .wiz__stage .field textarea { min-height: 140px; }
-  .wiz__pc { display: grid; gap: 12px; max-width: 340px; }
+  .wiz__pc { display: grid; gap: 12px; }
+  .field--box { width: 100%; }
+  @media (min-width: 720px) { .field--box { max-width: calc(50% - 4px); } }
+  .wiz__loc { display: grid; gap: 8px; align-items: end; }
+  .wiz__loc .field--box { max-width: none; }
+  @media (min-width: 720px) { .wiz__loc { grid-template-columns: 1fr 1fr; } }
   .wiz__pc-out { color: var(--ink-2); min-height: 1.5em; }
   .wiz__pc-opts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
   .opt--sm { padding: 12px 16px; }
   .opt--sm .opt__v { font-size: 0.95rem; }
-  .wiz__pc { max-width: 560px; }
   .wiz__err { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; color: #9a3b2e; text-transform: uppercase; }
   .wiz__nav { display: flex; align-items: center; gap: var(--sp-s); border-top: 1px solid var(--line); padding-top: var(--sp-s); }
   .wiz__back, .wiz__skip { background: none; border: 0; padding: 8px 0; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.66rem; color: var(--ink-3); cursor: pointer; transition: color 0.35s var(--ease); }
@@ -241,7 +245,7 @@
         <input type="hidden" name="access_key" value="abdd04eb-fa04-48cb-b314-44b6ef3f275d" />
         <input type="hidden" name="subject" value="New project enquiry doia.be" />
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important" />
-        <div class="wiz__top"><span class="mono wiz__count" id="wiz-count">01 / 11</span><div class="wiz__bar"><span id="wiz-bar"></span></div></div>
+        <div class="wiz__top"><div class="wiz__bar"><span id="wiz-bar"></span></div></div>
         <div class="wiz__stage" id="wiz-stage" aria-live="polite"></div>
         <div class="wiz__nav"><button type="button" class="wiz__back" id="wiz-back">← Previous</button><button type="button" class="wiz__skip" id="wiz-skip">Skip</button><button type="button" class="submit" id="wiz-next">Next →</button></div>
         <p class="form__error" id="form-error" hidden>Something went wrong while sending. Please try again or email hello@doia.be directly.</p>
@@ -307,6 +311,6 @@
 </footer>
 <script src="../app.js"></script>
 <script src="../lang.js" defer></script>
-<script src="../contact-wizard.js"></script>
+<script src="../contact-wizard.js?v=20261229l"></script>
 </body>
 </html>
