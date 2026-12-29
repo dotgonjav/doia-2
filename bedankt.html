@@ -59,7 +59,7 @@
   .ty__grid { display: grid; gap: var(--sp-m); }
   @media (min-width: 860px) { .ty__grid { grid-template-columns: 1fr 1fr; align-items: start; } }
 
-  .ty h1 { margin-top: 24px; }
+  .ty h1 { margin-top: 0; }
   .ty__lead { margin-top: var(--sp-s); color: var(--ink-2); }
 
   .ty__next { border-top: 1px solid var(--line); }
@@ -98,11 +98,9 @@
     <div class="ty__inner">
       <div class="ty__grid">
         <div class="reveal is-visible">
-          <p class="eyebrow">Aanvraag verzonden</p>
           <h1 class="h-display">Bedankt.</h1>
           <p class="lead ty__lead">Uw bericht is goed aangekomen. U hoort binnen twee werkdagen van mij.</p>
           <div class="ty__actions">
-            <a class="ty__back" href="/werk">Bekijk het werk →</a>
             <a class="ty__back ty__back--ghost" href="/">Naar de homepagina →</a>
           </div>
         </div>
