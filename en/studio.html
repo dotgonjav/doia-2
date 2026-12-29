@@ -102,6 +102,9 @@
   .block__body p:last-child { margin-bottom: 0; }
   .block__body .pull { color: var(--ink); font-weight: 400; }
 
+  .block__text { display: grid; gap: var(--sp-m); align-content: start; }
+  .block__img { aspect-ratio: 4 / 5; }
+
   .wide-img { aspect-ratio: 16 / 8; }
   .portrait, .wide { padding-bottom: var(--sp-xl); }
   .wide-img-credit { display: block; margin-top: 4px; text-align: right; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
@@ -180,12 +183,17 @@
 
   <!-- WHAT DRIVES THE WORK -->
   <section class="shell block">
-    <div class="block__head reveal">
-      <h2>Quality over quantity. Always.</h2>
+    <div class="block__text">
+      <div class="block__head reveal">
+        <h2>Quality over quantity. Always.</h2>
+      </div>
+      <div class="block__body reveal d1">
+        <p>Real attention cannot be scaled. That is why only a limited number of projects are taken on each year, so your project receives <span class="pull">the full weight it deserves.</span></p>
+        <a href="/en/work" class="link-line u-mt-32">View the work →</a>
+      </div>
     </div>
-    <div class="block__body reveal d1">
-      <p>Real attention cannot be scaled. That is why only a limited number of projects are taken on each year, so your project receives <span class="pull">the full weight it deserves.</span></p>
-      <a href="/en/work" class="link-line u-mt-32">View the work →</a>
+    <div class="frame block__img reveal d1">
+      <img src="../images/natuur-stenen.jpg" alt="Upright stones in a dry, rocky landscape" loading="lazy" />
     </div>
   </section>
 
