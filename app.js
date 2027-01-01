@@ -57,7 +57,7 @@
     if (!nav) return;
     var t = null, IDLE = 2600;
     function hideIfIdle() {
-      if (nav.classList.contains('is-open') || window.scrollY > 8 || nav.matches(':hover') || nav.contains(document.activeElement)) return;
+      if (nav.classList.contains('is-open') || nav.classList.contains('is-over') || window.scrollY > 8 || nav.matches(':hover') || nav.contains(document.activeElement)) return;
       nav.classList.remove('is-shown');
     }
     function show() {
@@ -70,6 +70,17 @@
     window.addEventListener('keydown', function (e) { if (e.key === 'Tab') show(); });
     nav.addEventListener('mouseleave', function () { clearTimeout(t); t = setTimeout(hideIfIdle, IDLE); });
     if (window.scrollY > 8) nav.classList.add('is-shown');
+  }
+
+  // ---- nav op een schermvullend beeld (homepage, projecten): bovenaan doorzichtig en wit,
+  //      na een klein stukje scrollen een effen vlak, zodat het menu altijd leesbaar blijft ----
+  function initNavOver() {
+    var nav = document.querySelector('.nav');
+    if (!nav || !document.querySelector('.hero, .proj-hero')) return;
+    function check() { nav.classList.toggle('is-over', window.scrollY < 60); }
+    nav.classList.add('is-shown');   // op het beeld meteen zichtbaar: de naam staat enkel in het logo
+    window.addEventListener('scroll', check, { passive: true });
+    check();
   }
 
   // ---- menuknop op gsm: drie strepen, opent een schermvullend menu ----
@@ -102,6 +113,6 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { initReveal(); initNav(); initNavReveal(); initMenu(); initHero(); });
-  } else { initReveal(); initNav(); initNavReveal(); initMenu(); initHero(); }
+    document.addEventListener('DOMContentLoaded', function () { initReveal(); initNav(); initNavReveal(); initNavOver(); initMenu(); initHero(); });
+  } else { initReveal(); initNav(); initNavReveal(); initNavOver(); initMenu(); initHero(); }
 })();
