@@ -44,11 +44,15 @@
     if (slides.length < 2) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var i = 0;
-    setInterval(function () {
+    // het eerste beeld draagt tekst en blijft langer staan, zodat die leesbaar is
+    var first = document.querySelector('.hero__intro') ? 10000 : 5000;
+    function next() {
       slides[i].classList.remove('is-active');
       i = (i + 1) % slides.length;
       slides[i].classList.add('is-active');
-    }, 5000);
+      setTimeout(next, i === 0 ? first : 5000);
+    }
+    setTimeout(next, first);
   }
 
   // ---- nav: verborgen bij laden, verschijnt bij scroll / aanraking / muisbeweging ----

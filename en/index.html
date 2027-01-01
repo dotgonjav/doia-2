@@ -243,7 +243,17 @@
     .hero__scroll .arrow { animation: scrollNudge 1.8s ease-in-out infinite; }
   }
   @keyframes scrollNudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-  @media (max-width: 600px) { .hero__scroll { display: none; } }
+  @media (max-width: 1180px) { .hero__scroll { display: none; } }
+
+  /* tekst op het eerste beeld: verschijnt en verdwijnt samen met dat beeld */
+  .hero__slide:first-child::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,.40) 100%);
+  }
+  .hero__intro { display: grid; gap: 12px; font-family: var(--sans); font-weight: 300; transition: opacity 1.6s var(--ease); }
+  .hero:has(.hero__slide:first-child:not(.is-active)) .hero__intro { opacity: 0; }
+  .hero__intro-title { font-size: clamp(1.5rem, 3vw, 2.3rem); line-height: 1.1; letter-spacing: -0.01em; }
+  .hero__intro-text { font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.5; max-width: 46ch; text-wrap: pretty; }
 
   /* ethos */
   .ethos { display: grid; gap: var(--sp-m); padding-block: var(--sp-xl); }
@@ -351,6 +361,10 @@
   <div class="hero__scrim"></div>
   <div class="hero__cap">
     <h1 class="visually-hidden">Studio DOIA, interior architect in Belgium</h1>
+    <div class="hero__intro">
+      <p class="hero__intro-title">We are Studio DOIA.</p>
+      <p class="hero__intro-text">Interior architects drawn to stillness and tactility. We craft spaces that soften the noise, age with grace and anchor the everyday.</p>
+    </div>
   </div>
   <div class="hero__scroll"><span>Scroll</span><span class="arrow">↓</span></div>
 </header>
