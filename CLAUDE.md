@@ -12,7 +12,7 @@ Elke aanpassing - groot of klein - moet deze regels respecteren.
 - **Domein**: `doia.be`. Alle canonicals, og:url, hreflang, sitemap en CNAME wijzen hierheen.
 - **Dulguun Otgonjav** blijft de persoonsnaam van de oprichter - enkel gebruiken waar het echt over de persoon gaat (JSON-LD `founder`, portret-alt, bio). Nooit meer als merknaam.
 - **E-mail**: nog steeds `hello@dulguunotgonjav.com` / `press@dulguunotgonjav.com` - wordt later door de eigenaar overgezet; niet wijzigen zonder opdracht.
-- **Woordmerk in nav**: `Studio DOIA` (kort — de volledige naam staat in SEO: title, meta, JSON-LD) — font-size 0.65rem, letter-spacing 0.18em.
+- **Woordmerk in nav**: `Studio DOIA` (kort — de volledige naam staat in SEO: title, meta, JSON-LD) — zelfde letter als het menu, zie sectie 6 (Nav).
 - **Woordmerk in footer**: `Studio DOIA` (kort), via `.footer__brand`. Copyright: `© 2026 Studio DOIA. Alle rechten voorbehouden.`
 - **Tagline**: "Interieurarchitect" of "Interieurarchitectuur · België" - altijd klein, als eyebrow of sub-label.
 
@@ -103,7 +103,8 @@ Fonts geladen via Google Fonts in `styles.css`:
 ## 6. Componenten
 
 ### Nav
-- Positie: fixed, z-index 50, mix-blend-mode: difference (wit op zwart/kleur).
+- Positie: fixed, z-index 50. Geen blur en geen lijn: bovenaan een schermvullend beeld (homepage, projecten) doorzichtig met witte tekst (`.is-over`, gezet door `app.js`), na 60px scrollen en op de andere pagina's een effen vlak in `--paper`.
+- Logo, menu en taalkeuze hebben dezelfde letter als `.hero__intro`: Plex Mono 400, 0.78rem, letter-spacing 0.14em, drukletters. Ook in het gsm-menu.
 - Wordmark links, menu rechts (Werk · Studio · Contact).
 - Hover-state: `::after` underline scaleX animatie.
 - Actieve pagina: `aria-current="page"` via `app.js initNav()`.

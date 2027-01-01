@@ -138,27 +138,27 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   padding: 16px var(--gut);
   color: var(--ink);
-  background: color-mix(in srgb, var(--paper) 62%, transparent);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: var(--paper);
   transform: translateY(-100%);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+  transition: transform 0.6s var(--ease), opacity 0.6s var(--ease), background-color 0.4s var(--ease), color 0.4s var(--ease);
 }
 .nav.is-shown, .nav:focus-within { transform: none; opacity: 1; pointer-events: auto; }
-.nav a { color: var(--ink); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav { background: color-mix(in srgb, var(--paper) 94%, transparent); } }
+.nav a { color: inherit; }
+/* op het openingsbeeld (homepage en projecten): geen vlak, wit zoals de introtekst (app.js zet .is-over) */
+.nav.is-over:not(.is-open) { background: transparent; color: #fff; }
 @media (prefers-reduced-motion: reduce) { .nav { transition: opacity 0.2s linear; transform: none; } }
 
-.nav__brand {
+/* logo, menu en taalkeuze: zelfde letter als de introtekst op het homepagebeeld (.hero__intro) */
+.nav__brand, .nav__menu a, .nav__lang {
   font-family: var(--mono);
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  font-size: 1.15rem;
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.nav__brand { white-space: nowrap; padding-bottom: 2px; }
 
 .nav__menu {
   display: flex;
@@ -166,10 +166,6 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
 }
 .nav__menu a {
-  font-family: var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.7rem;
   position: relative;
   padding-bottom: 2px;
 }
@@ -191,14 +187,11 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) {
   .nav { padding-block: 12px; }
   .nav__menu { gap: 16px; }
-  .nav__menu a { font-size: 0.62rem; }
 }
 
 /* language toggle in nav */
 .nav__lang {
   display: flex; align-items: center; gap: 8px;
-  font-family: var(--mono); text-transform: uppercase;
-  letter-spacing: 0.14em; font-size: 0.7rem;
   margin-left: var(--sp-xs);
 }
 .nav__lang .sep { opacity: 0.4; }
@@ -207,7 +200,6 @@ a { color: inherit; text-decoration: none; }
 .nav__lang .is-active { opacity: 1; }
 .nav__lang a::after { display: none; }
 .nav__lang .is-active { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-@media (max-width: 720px) { .nav__lang { font-size: 0.62rem; } }
 
 /* hero slideshow (crossfade of wide images) */
 .hero__slide {
@@ -478,23 +470,21 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
 .ds-progress{display:grid;gap:12px}.ds-progress__bar{height:1px;background:var(--line);overflow:hidden}.ds-progress__bar span{display:block;height:100%;background:var(--ink);transition:width .6s var(--ease)}
 /* components/blog.css */
 /* Blog: overzicht + artikel */
-.nav__brand{font-size:0.65rem;letter-spacing:0.18em}
-.nav__brand{white-space:nowrap}
 /* menuknop op gsm (app.js voegt de knop en .has-toggle toe; zonder JS blijft het gewone menu staan) */
 @media (max-width:720px){
-.nav.has-toggle .nav__menu-toggle{display:block;position:relative;width:44px;height:44px;margin:-10px -10px -10px 0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav.has-toggle .nav__menu-toggle{display:block;position:relative;width:44px;height:44px;margin:-10px -10px -10px 0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nav__menu-toggle span{position:absolute;left:10px;width:24px;height:1px;background:currentColor;transition:transform .4s var(--ease),opacity .2s linear}
 .nav__menu-toggle span:nth-child(1){top:15px}.nav__menu-toggle span:nth-child(2){top:22px}.nav__menu-toggle span:nth-child(3){top:29px}
 .nav.is-open .nav__menu-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .nav.is-open .nav__menu-toggle span:nth-child(2){opacity:0}
 .nav.is-open .nav__menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.nav.is-open{bottom:0;align-items:flex-start;transform:none;opacity:1;pointer-events:auto;background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
+.nav.is-open{bottom:0;align-items:flex-start;transform:none;opacity:1;pointer-events:auto;background:var(--paper)}
 .nav.is-open .nav__brand,.nav.is-open .nav__menu-toggle{z-index:1}.nav.is-open .nav__brand{position:relative;line-height:24px}
 .nav.has-toggle .nav__menu{position:absolute;inset:0;flex-direction:column;align-items:flex-start;gap:var(--sp-s);padding:120px var(--gut) 40px;overflow-y:auto;visibility:hidden;opacity:0}
 .nav.is-open .nav__menu{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
-.nav.has-toggle .nav__menu>a{font-family:var(--mono);font-weight:300;font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.2;letter-spacing:var(--ls-h1);text-transform:none}
-.nav.has-toggle .nav__lang{margin:auto 0 0;padding-top:var(--sp-s);gap:14px;font-size:.8rem}
-.nav.has-toggle .nav__lang a{font-size:.8rem;padding-block:10px}
+.nav.has-toggle .nav__menu>a{padding-block:12px}.nav.has-toggle .nav__menu>a::after{bottom:8px}
+.nav.has-toggle .nav__lang{margin:auto 0 0;padding-top:var(--sp-s);gap:14px}
+.nav.has-toggle .nav__lang a{padding-block:10px}
 }
 @media (prefers-reduced-motion:reduce){.nav__menu-toggle span,.nav.is-open .nav__menu{transition:none}}
 html.menu-open{overflow:hidden}
