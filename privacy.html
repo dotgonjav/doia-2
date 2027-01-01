@@ -64,10 +64,10 @@
   @media (min-width: 860px) { .legal-layout { grid-template-columns: 220px minmax(0, 1fr); align-items: start; } }
   .toc { display: flex; flex-direction: column; gap: 0; }
   @media (min-width: 860px) { .toc { position: sticky; top: 80px; } }
-  .toc__title { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 16px; }
+  .toc__title { font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 16px; }
   .toc a {
-    display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--ink-3); padding: 8px 0;
+    display: block; font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-2); padding: 8px 0;
     border-top: 1px solid var(--line); line-height: 1.3;
     transition: color 0.3s var(--ease);
   }
@@ -82,7 +82,7 @@
   .legal p { color: var(--ink-2); margin-bottom: 1.25em; }
   .legal ul { margin: 0 0 1.25em 0; padding-left: 1.4em; }
   .legal ul li { color: var(--ink-2); margin-bottom: 0.4em; }
-  .legal a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .legal a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
 </style>
 </head>
 <body>

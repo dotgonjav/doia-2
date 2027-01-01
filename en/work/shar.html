@@ -86,12 +86,12 @@
     display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
   }
   .proj-hero__title { color: #fff; }
-  .proj-hero__meta { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,.80); text-align: right; }
+  .proj-hero__meta { font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.80); text-align: right; }
 
   .proj-hero__scroll {
     position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
     z-index: 3; color: rgba(255,255,255,.72); pointer-events: none;
-    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68rem;
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs-h4);
     display: inline-flex; align-items: center; gap: 8px;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -104,7 +104,7 @@
   .specs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: var(--sp-xl); }
   @media (min-width: 700px) { .specs { grid-template-columns: repeat(4,minmax(0,1fr)); } }
   .specs div { background: var(--paper); padding: var(--sp-s); }
-  .specs .k { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
+  .specs .k { font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
   .specs .v { color: var(--ink-2); }
 
   /* intro */
@@ -125,7 +125,7 @@
   @media (min-width: 680px) { .g-trio { grid-template-columns: 1.1fr 0.9fr; } }
   .g-trio .frame:first-child { aspect-ratio: 4 / 5; }
   .g-trio .frame:last-child { aspect-ratio: 4 / 5; }
-  .cap { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-top: 8px; }
+  .cap { font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-top: 8px; }
 
   /* materials note */
   .note { padding-block: var(--sp-xl); display: grid; gap: var(--sp-m); padding-top: 0; }
@@ -165,7 +165,7 @@
     <p class="eyebrow reveal is-visible">Project · in preparation</p>
     <h1 class="h-display reveal is-visible d1">Shar</h1>
     <p class="lead reveal is-visible d2">This project is getting new images. It will be back here soon.</p>
-    <div class="uc__actions reveal is-visible d3"><a href="/en/work" class="btn">View the work →</a><a href="/en/contact" class="link-line">Book an introduction →</a></div>
+    <div class="uc__actions reveal is-visible d3"><a href="/en/contact" class="btn">Book an introduction →</a><a href="/en/work" class="link-line">View the work →</a></div>
   </section>
 
   <section class="shell proj-cta">
