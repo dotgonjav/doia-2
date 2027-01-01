@@ -264,6 +264,8 @@
   /* ethos */
   .ethos { display: grid; gap: var(--sp-m); padding-block: var(--sp-xl); }
   @media (min-width: 880px) { .ethos { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .ethos__text { display: grid; gap: var(--sp-m); }
+  @media (min-width: 880px) { .ethos__text { grid-column: 2; } }
   .ethos__body p { color: var(--ink-2); margin-bottom: 1.25em; max-width: 56ch; }
   .ethos__body p:last-of-type { margin-bottom: 0; }
   .ethos__body .pull { color: var(--ink); font-weight: 400; }
@@ -375,13 +377,15 @@
 <main>
   <!-- ETHOS -->
   <section class="shell ethos">
-    <div class="reveal">
-      <h2 class="h-sec">Inspired by nature and ritual.</h2>
-    </div>
-    <div class="ethos__body reveal d1">
-      <p><span class="pull">Every space has its own rituals.</span> At home, it is the first coffee by the window. In a hotel the moment of arrival, in an office the quiet before a conversation, in a shop the time to look around calmly. That is where we begin.</p>
-      <p>Your rituals provide the form, nature provides the material and the light. The result is an interior that softens the noise and grows more beautiful with the years.</p>
-      <p>Whether you live there, work there or welcome guests: you work with one interior architect from start to finish.</p>
+    <div class="ethos__text">
+      <div class="reveal">
+        <h2 class="h-sec">Inspired by nature and ritual.</h2>
+      </div>
+      <div class="ethos__body reveal d1">
+        <p><span class="pull">Every space has its own rituals.</span> At home, it is the first coffee by the window. In a hotel the moment of arrival, in an office the quiet before a conversation, in a shop the time to look around calmly. That is where we begin.</p>
+        <p>Your rituals provide the form, nature provides the material and the light. The result is an interior that softens the noise and grows more beautiful with the years.</p>
+        <p>Whether you live there, work there or welcome guests: you work with one interior architect from start to finish.</p>
+      </div>
     </div>
   </section>
 

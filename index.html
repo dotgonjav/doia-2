@@ -264,6 +264,8 @@
   /* ethos */
   .ethos { display: grid; gap: var(--sp-m); padding-block: var(--sp-xl); }
   @media (min-width: 880px) { .ethos { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .ethos__text { display: grid; gap: var(--sp-m); }
+  @media (min-width: 880px) { .ethos__text { grid-column: 2; } }
   .ethos__body p { color: var(--ink-2); margin-bottom: 1.25em; max-width: 56ch; }
   .ethos__body p:last-of-type { margin-bottom: 0; }
   .ethos__body .pull { color: var(--ink); font-weight: 400; }
@@ -375,13 +377,15 @@
 <main>
   <!-- ETHOS -->
   <section class="shell ethos">
-    <div class="reveal">
-      <h2 class="h-sec">Geïnspireerd door natuur en ritueel.</h2>
-    </div>
-    <div class="ethos__body reveal d1">
-      <p><span class="pull">Elke ruimte kent haar eigen rituelen.</span> Thuis is het de eerste koffie bij het raam. In een hotel het moment van aankomen, op kantoor de stilte voor een gesprek, in een winkel de tijd om rustig te kijken. Daar beginnen we.</p>
-      <p>Uw rituelen geven de vorm, de natuur geeft het materiaal en het licht. Zo ontstaat een interieur dat het lawaai verzacht en mooier wordt met de jaren.</p>
-      <p>Of u er nu woont, werkt of gasten ontvangt: u werkt van begin tot einde met één interieurarchitect.</p>
+    <div class="ethos__text">
+      <div class="reveal">
+        <h2 class="h-sec">Geïnspireerd door natuur en ritueel.</h2>
+      </div>
+      <div class="ethos__body reveal d1">
+        <p><span class="pull">Elke ruimte kent haar eigen rituelen.</span> Thuis is het de eerste koffie bij het raam. In een hotel het moment van aankomen, op kantoor de stilte voor een gesprek, in een winkel de tijd om rustig te kijken. Daar beginnen we.</p>
+        <p>Uw rituelen geven de vorm, de natuur geeft het materiaal en het licht. Zo ontstaat een interieur dat het lawaai verzacht en mooier wordt met de jaren.</p>
+        <p>Of u er nu woont, werkt of gasten ontvangt: u werkt van begin tot einde met één interieurarchitect.</p>
+      </div>
     </div>
   </section>
 
