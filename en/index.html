@@ -277,7 +277,6 @@
   .selected__pair .frame { aspect-ratio: 4 / 3; }
   @media (max-width: 719px) { .selected__lead { aspect-ratio: 4 / 3; } }
   .proj-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
-  .proj-meta__title { font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 300; letter-spacing: -0.01em; }
   .proj-meta__tags { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); text-align: right; }
 
   /* services */
@@ -293,7 +292,6 @@
   .svc:hover { border-color: var(--ink-3); background: var(--paper-2); }
   .svc__cta { display: inline-flex; gap: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68rem; color: var(--ink); transition: gap 0.4s var(--ease), color 0.4s var(--ease); }
   .svc:hover .svc__cta { gap: 16px; color: var(--ink); }
-  .svc__name { line-height: 1.2; font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 300; letter-spacing: -0.01em; }
   .svc__desc { color: var(--ink-2); max-width: 46ch; }
   .svc__price {
     font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em;
@@ -313,7 +311,6 @@
     width: 100%; background: none; border: 0; cursor: pointer; text-align: left;
     display: flex; justify-content: space-between; align-items: center; gap: 24px;
     padding: var(--sp-s) 0; color: var(--ink);
-    font-family: var(--sans); font-weight: 300; font-size: clamp(1.1rem,2vw,1.5rem); letter-spacing: -0.01em;
     transition: color 0.3s var(--ease);
   }
   .qa__q:hover { color: var(--ink-2); }
@@ -331,7 +328,7 @@
 
   /* CTA */
   .cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
-  .cta h2 { font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 6vw, 4.6rem); max-width: 18ch; margin: 0 auto var(--sp-m); }
+  .cta h2 { max-width: 23ch; margin: 0 auto var(--sp-m); }
   .btn {
     display: inline-flex; align-items: center; gap: 12px;
     background: var(--ink); color: var(--paper);
