@@ -106,7 +106,7 @@ Fonts geladen via Google Fonts in `styles.css`:
 ## 6. Componenten
 
 ### Nav
-- Positie: fixed, z-index 50. Geen blur en geen lijn: bovenaan een schermvullend beeld (homepage, projecten) doorzichtig met witte tekst (`.is-over`, gezet door `app.js`), na 60px scrollen en op de andere pagina's een effen vlak in `--paper`.
+- Positie: fixed, z-index 50. Geen blur en geen lijn: bovenaan een schermvullend beeld (homepage, projecten) doorzichtig met witte tekst (`.is-over`; op die pagina's staat `class="nav is-shown is-over"` al in de HTML, zodat er geen lichte balk flitst bij het laden), na 60px scrollen en op de andere pagina's een effen vlak in `--paper`.
 - Logo, menu en taalkeuze hebben dezelfde letter als `.hero__intro`: Plex Mono 400, 0.78rem, letter-spacing 0.14em, drukletters. Ook in het gsm-menu.
 - Wordmark links, menu rechts (Werk · Studio · Contact).
 - Hover-state: `::after` underline scaleX animatie.
@@ -134,7 +134,7 @@ Fonts geladen via Google Fonts in `styles.css`:
 
 ### Scroll-reveal
 - Klasse `.reveal` op alle elementen die bij scroll verschijnen.
-- Vertraging via `.d1`, `.d2`, `.d3` (0.08s / 0.16s / 0.24s).
+- Vertraging via `.d1`, `.d2`, `.d3` (0.05s / 0.1s / 0.15s). Duur 0.6s (`--dur-reveal`), 12px beweging, start net voor het blok in beeld komt.
 - Eerste zichtbare elementen in hero: altijd `.reveal.is-visible` (al zichtbaar bij load).
 
 ### Knoppen
