@@ -59,7 +59,7 @@
   .nav__brand { font-size: 0.65rem; letter-spacing: 0.18em; }
   .page-head { padding-top: var(--sp-head); padding-bottom: var(--sp-l); }
   .legal-layout {
-    display: grid; grid-template-columns: 1fr; gap: var(--sp-l);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-l);
     padding-block: 0 var(--sp-xl);
   }
   @media (min-width: 860px) { .legal-layout { grid-template-columns: 220px minmax(0, 1fr); align-items: start; } }
@@ -75,7 +75,6 @@
   .toc a:hover { color: var(--ink); }
   .legal { max-width: 68ch; }
   .legal h2 {
-    font-weight: 300; font-size: clamp(1.1rem, 2vw, 1.45rem); letter-spacing: -0.01em;
     margin-top: var(--sp-m); margin-bottom: 16px;
     padding-top: 0;
     scroll-margin-top: 90px;
