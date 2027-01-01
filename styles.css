@@ -20,11 +20,9 @@
 --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
 --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
 --fw-light:300;--fw-regular:400;--fw-medium:500;
---fs-h1:clamp(2.1rem,5.4vw,4.6rem);--fs-h1-long:clamp(1.7rem,3.6vw,3.1rem);
---fs-h2:clamp(1.35rem,2.3vw,1.9rem);--fs-h2-cta:clamp(1.65rem,3.8vw,3rem);--fs-h2-text:clamp(1.2rem,1.7vw,1.4rem);
---fs-h3:clamp(1.1rem,1.5vw,1.35rem);--fs-h4:0.7rem;--fs-lead:clamp(1.1rem,1.5vw,1.25rem);
+--fs-h1:clamp(1.5rem,2.8vw,2.4rem);--fs-h2:clamp(1.05rem,1.3vw,1.15rem);--fs-h3:1rem;--fs-h4:0.7rem;
 --fs-body:1.0625rem;--fs-small:0.9rem;--fs-mono:0.72rem;--fs-eyebrow:0.7rem;--fs-label:0.62rem;
---ls-h1:-0.045em;--ls-h2:-0.035em;--ls-h3:-0.02em;--ls-mono:0.14em;--ls-eyebrow:0.18em;
+--ls-caps:0.12em;--ls-text:-0.02em;--ls-h1-text:-0.045em;--ls-mono:0.14em;--ls-eyebrow:0.18em;
 --lh-body:1.65;
 --font-display:var(--mono);--font-body:var(--sans);--font-label:var(--mono);
 }
@@ -307,10 +305,8 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
 
 /* big editorial headings */
 .lead {
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--ink);
-  max-width: 34ch;
+  color: var(--ink-2);
+  max-width: 44ch;
 }
 .measure { max-width: 56ch; }
 .text-muted { color: var(--ink-2); }
@@ -492,7 +488,7 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
 .nav.is-open .nav__brand,.nav.is-open .nav__menu-toggle{z-index:1}.nav.is-open .nav__brand{position:relative;line-height:24px}
 .nav.has-toggle .nav__menu{position:absolute;inset:0;flex-direction:column;align-items:flex-start;gap:var(--sp-s);padding:120px var(--gut) 40px;overflow-y:auto;visibility:hidden;opacity:0}
 .nav.is-open .nav__menu{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
-.nav.has-toggle .nav__menu>a{font-family:var(--mono);font-weight:300;font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.2;letter-spacing:var(--ls-h1);text-transform:none}
+.nav.has-toggle .nav__menu>a{font-family:var(--mono);font-weight:300;font-size:clamp(1.9rem,8.5vw,2.6rem);line-height:1.2;letter-spacing:var(--ls-h1-text);text-transform:none}
 .nav.has-toggle .nav__lang{margin:auto 0 0;padding-top:var(--sp-s);gap:14px;font-size:.8rem}
 .nav.has-toggle .nav__lang a{font-size:.8rem;padding-block:10px}
 }
@@ -522,7 +518,7 @@ html.menu-open{overflow:hidden}
 .post__title{text-wrap:balance}
 .post__title span{border-bottom:1px solid transparent;transition:border-color .4s var(--ease)}
 .post:hover .post__title span{border-color:var(--ink)}
-.post__desc{color:var(--ink-2);font-size:1rem;max-width:40ch;text-wrap:pretty}
+.post__desc{color:var(--ink-2);max-width:40ch;text-wrap:pretty}
 .post-empty{color:var(--ink-3);font-family:var(--mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding-bottom:var(--sp-xl)}
 
 /* artikel */
@@ -540,13 +536,12 @@ html.menu-open{overflow:hidden}
 @media (min-width:860px){.art-aside{position:sticky;top:110px}}
 .art-aside dl{display:grid;gap:16px;border-top:1px solid var(--line);padding-top:16px}
 .art-aside dt{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
-.art-aside dd{font-weight:400;font-size:1rem}
+.art-aside dd{color:var(--ink-2)}
 
 .prose{display:grid;gap:1.4em;max-width:64ch}
-.prose p{font-size:var(--fs-body);line-height:1.7;color:var(--ink-2);text-wrap:pretty}
+.prose p{color:var(--ink-2);text-wrap:pretty}
 .prose h2{color:var(--ink);padding-top:1em}
 .prose blockquote{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:var(--sp-m);margin-block:0.6em}
-.prose blockquote p{font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.25;letter-spacing:-0.01em;color:var(--ink);font-weight:300}
 .prose figure{display:grid;gap:8px;margin-block:0.6em}
 .prose figure .frame{aspect-ratio:3/2}
 .prose figcaption{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3)}
@@ -567,8 +562,7 @@ html.menu-open{overflow:hidden}
 .author__name a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .35s var(--ease)}.author__name a:hover{border-color:var(--ink)}
 .frame img.pos-low{object-position:50% 72%}
 .prose ul,.prose ol{display:grid;gap:0.7em;padding-left:1.2em;margin:0}
-.prose li{font-size:var(--fs-body);line-height:1.7;color:var(--ink-2);padding-left:0.3em}
-.prose li strong{color:var(--ink);font-weight:400}
+.prose li{color:var(--ink-2);padding-left:0.3em}
 .prose ol li::marker{font-family:var(--mono);font-size:0.8em;color:var(--ink)}
 
 /* =========================================================================
@@ -582,18 +576,25 @@ h1, h2, h3, h4,
   font-family: var(--mono); font-weight: 300; text-wrap: balance;
 }
 
-/* H1: paginatitel. Lange titels (artikels, foutpagina) een maat kleiner */
-.h-display, .proj-hero__title { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: var(--ls-h1); }
-.art-title, .nf__title { font-size: var(--fs-h1-long); line-height: 1.15; letter-spacing: var(--ls-h1); }
+/* Elk niveau heeft één grootte en één dikte, op elke pagina */
+/* H1: paginatitel, projectnaam, artikeltitel, en de slotzin onderaan */
+.h-display, .proj-hero__title, .art-title, .nf__title,
+.cta h2, .proj-cta h2, .blog-cta h2 { font-size: var(--fs-h1); line-height: 1.3; }
 
-/* H2: sectietitel, slotzin onderaan, en tussentitel in lange teksten */
-.h-sec, .h-lg, .block h2, .block__text h2, .wiz__q { font-size: var(--fs-h2); line-height: 1.25; letter-spacing: var(--ls-h2); }
-.cta h2, .proj-cta h2, .blog-cta h2 { font-size: var(--fs-h2-cta); line-height: 1.18; letter-spacing: var(--ls-h1); }
-.prose h2, .legal h2 { font-size: var(--fs-h2-text); line-height: 1.35; letter-spacing: var(--ls-h3); }
+/* H2: sectietitel en tussentitel in lange teksten */
+.h-sec, .h-lg, .block h2, .block__text h2, .wiz__q, .prose h2, .legal h2 { font-weight: 400; font-size: var(--fs-h2); line-height: 1.6; }
 
 /* H3: diensten, projecten, artikels, vragen */
 .svc__name, .card__title, .proj-meta__title, .post__title, .author__name, .qa__q, .cookie-prefs__title,
-.ds-svc__name, .ds-card__title, .ds-step__name, .ds-qa__q { font-weight: 400; font-size: var(--fs-h3); line-height: 1.4; letter-spacing: var(--ls-h3); }
+.ds-svc__name, .ds-card__title, .ds-step__name, .ds-qa__q { font-weight: 400; font-size: var(--fs-h3); line-height: 1.6; }
+
+/* Korte titels in drukletters, zoals de tekst op de homepagebeelden */
+.h-display, .proj-hero__title, .h-sec, .h-lg, .block h2, .block__text h2, .wiz__q,
+.svc__name, .card__title, .proj-meta__title { letter-spacing: var(--ls-caps); text-transform: uppercase; }
+
+/* Lange titels (artikels, tussentitels, vragen, slotzin) in gewone letters */
+.prose h2, .legal h2, .post__title, .author__name, .qa__q, .cookie-prefs__title { letter-spacing: var(--ls-text); }
+.art-title, .nf__title, .cta h2, .proj-cta h2, .blog-cta h2 { letter-spacing: var(--ls-h1-text); }
 
 /* H4: klein opschrift, zelfde stem als de tekst op de homepagebeelden */
 .footer__col h4, .info__block h4 { font-weight: 400; font-size: var(--fs-h4); line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -610,8 +611,6 @@ h1, h2, h3, h4,
 .proj-next__arrow { display: inline-block; transition: transform .4s var(--ease); }
 .proj-next__link:hover .proj-next__arrow { transform: translateX(6px); }
 
-/* Korte titels in kleine, ruim gespatieerde drukletters, zoals de tekst op de homepagebeelden.
-   Artikeltitels, tussentitels in lange teksten, FAQ-vragen en de slotzin blijven in gewone letters. */
-.h-display, .proj-hero__title { font-weight: 300; font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; }
-.h-sec, .h-lg, .block h2, .block__text h2, .wiz__q { font-weight: 400; font-size: clamp(0.95rem, 1.2vw, 1.1rem); line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; }
-.svc__name, .card__title, .proj-meta__title { font-size: clamp(0.85rem, 1vw, 0.95rem); line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; }
+/* Paragrafen: overal dezelfde letter, grootte, dikte en kleur. Geen vet, geen cursief, geen accentzin */
+main p strong, main li strong, main p b, main li b, main p em, main li em,
+section p strong, section li strong, .legal strong, .legal em { font-weight: inherit; font-style: inherit; color: inherit; }

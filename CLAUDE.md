@@ -69,14 +69,17 @@ Fonts geladen via Google Fonts in `styles.css`:
 - `--sans`: IBM Plex Sans (300, 400, 500) → lopende tekst: paragrafen, lijsten, formuliervelden
 
 **Klassen** (nooit opnieuw definiëren - gebruik altijd deze):
-- `.h-display` → grote titels (pagina H1), kleine gespatieerde drukletters, clamp 1.5→2.4rem
-- `.h-lg` → sectietitels, zelfde maat als `.h-sec`, drukletters, clamp 0.95→1.1rem. Titelstijlen staan op één plek, onderaan `styles.css`
-- `.lead` → intro-alinea's, clamp 1.05→1.4rem, max-width 30ch
+- Titelstijlen staan op één plek, onderaan `styles.css`. Elk niveau heeft één grootte en één dikte:
+  - H1 (`.h-display`, projectnaam, artikeltitel, slotzin): `--fs-h1`, clamp 1.5→2.4rem, font-weight 300
+  - H2 (`.h-sec`, tussentitels in lange teksten): `--fs-h2`, clamp 1.05→1.15rem, font-weight 400
+  - H3 (diensten, projecten, artikels in lijst, FAQ-vragen): `--fs-h3`, 1rem, font-weight 400
+  - H4 (kleine opschriften): `--fs-h4`, 0.7rem, font-weight 400
+- `.lead` → intro-alinea's, zelfde stijl als elke paragraaf, max-width 44ch
 - `.eyebrow` → mono uppercase, letter-spacing 0.18em, font-size 0.7rem, kleur `--ink-3`
 - `.mono` → mono uppercase, letter-spacing 0.14em, font-size 0.72rem
 
 **Regels**:
-- Body copy altijd Plex Sans, font-weight 400, 1.0625rem.
+- Body copy altijd Plex Sans, font-weight 400, 1.0625rem, line-height 1.65, kleur `--ink-2`. Overal identiek: geen vet, geen cursief, geen donkerdere accentzin in een paragraaf.
 - Headings altijd Plex Mono. Paginatitels, sectietitels, diensten, projecten en H4 in kleine drukletters, letter-spacing 0.12em tot 0.14em. Artikeltitels, tussentitels in lange teksten, FAQ-vragen en de slotzin in gewone letters, letter-spacing negatief (-0.02em tot -0.045em).
 - Nooit bold (700) gebruiken - maximaal 500 voor wordmark.
 - Minimale font-size: 0.62rem voor labels; 1rem voor leestekst.
