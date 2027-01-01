@@ -320,6 +320,10 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
   transition: transform 0.5s var(--ease);
 }
 .cookie.is-open { transform: none; }
+/* zolang de cookiebalk open staat, schuift de tekst op de grote beelden mee omhoog (--cookie-h uit analytics.js) */
+.hero__cap, .hero__scroll, .proj-hero__cap, .proj-hero__scroll { translate: 0 calc(-1 * var(--cookie-h, 0px)); transition: translate 0.5s var(--ease); }
+header > .hero__scrim, header > .proj-hero__scrim { bottom: var(--cookie-h, 0px); transition: bottom 0.5s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .hero__cap, .hero__scroll, .proj-hero__cap, .proj-hero__scroll, header > .hero__scrim, header > .proj-hero__scrim { transition: none; } }
 .cookie__inner {
   display: flex;
   align-items: center;
@@ -480,7 +484,7 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
 .nav.is-open .nav__menu-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .nav.is-open{bottom:0;align-items:flex-start;transform:none;opacity:1;pointer-events:auto;background:var(--paper)}
 .nav.is-open .nav__brand,.nav.is-open .nav__menu-toggle{z-index:1}.nav.is-open .nav__brand{position:relative;line-height:24px}
-.nav.has-toggle .nav__menu{position:absolute;inset:0;flex-direction:column;align-items:flex-start;gap:var(--sp-s);padding:120px var(--gut) 40px;overflow-y:auto;visibility:hidden;opacity:0}
+.nav.has-toggle .nav__menu{position:absolute;inset:0;flex-direction:column;align-items:flex-start;gap:var(--sp-s);padding:120px var(--gut) calc(40px + var(--cookie-h,0px));overflow-y:auto;visibility:hidden;opacity:0}
 .nav.is-open .nav__menu{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
 .nav.has-toggle .nav__menu>a{padding-block:12px}.nav.has-toggle .nav__menu>a::after{bottom:8px}
 .nav.has-toggle .nav__lang{margin:auto 0 0;padding-top:var(--sp-s);gap:14px}
