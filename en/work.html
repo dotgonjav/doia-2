@@ -141,15 +141,13 @@
     text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px;
   }
   .card__title {
-    font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 300;
-    letter-spacing: -0.01em; line-height: 1.1;
     display: inline; border-bottom: 1px solid transparent;
     transition: border-color 0.4s var(--ease);
   }
   a.card:hover .card__title, a.card:focus-visible .card__title { border-color: var(--ink); }
 
   .cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
-  .cta h2 { font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 6vw, 4.6rem); max-width: 18ch; margin: 0 auto var(--sp-m); }
+  .cta h2 { max-width: 23ch; margin: 0 auto var(--sp-m); }
   .btn {
     display: inline-flex; align-items: center; gap: 12px;
     background: var(--ink); color: var(--paper);
