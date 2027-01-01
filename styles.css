@@ -609,3 +609,9 @@ h1, h2, h3, h4,
 .proj-next__link:hover .proj-next__name, .proj-next__link:focus-visible .proj-next__name { border-color: var(--ink); }
 .proj-next__arrow { display: inline-block; transition: transform .4s var(--ease); }
 .proj-next__link:hover .proj-next__arrow { transform: translateX(6px); }
+
+/* Korte titels in kleine, ruim gespatieerde drukletters, zoals de tekst op de homepagebeelden.
+   Artikeltitels, tussentitels in lange teksten, FAQ-vragen en de slotzin blijven in gewone letters. */
+.h-display, .proj-hero__title { font-weight: 300; font-size: clamp(1.5rem, 2.8vw, 2.4rem); line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase; }
+.h-sec, .h-lg, .block h2, .block__text h2, .wiz__q { font-weight: 400; font-size: clamp(0.95rem, 1.2vw, 1.1rem); line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; }
+.svc__name, .card__title, .proj-meta__title { font-size: clamp(0.85rem, 1vw, 0.95rem); line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; }
