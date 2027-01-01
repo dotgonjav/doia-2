@@ -316,10 +316,18 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
   transition: transform 0.5s var(--ease);
 }
 .cookie.is-open { transform: none; }
-/* zolang de cookiebalk open staat, schuift de tekst op de grote beelden mee omhoog (--cookie-h uit analytics.js) */
-.hero__cap, .hero__scroll, .proj-hero__cap, .proj-hero__scroll { translate: 0 calc(-1 * var(--cookie-h, 0px)); transition: translate 0.5s var(--ease); }
-header > .hero__scrim, header > .proj-hero__scrim { bottom: var(--cookie-h, 0px); transition: bottom 0.5s var(--ease); }
-@media (prefers-reduced-motion: reduce) { .hero__cap, .hero__scroll, .proj-hero__cap, .proj-hero__scroll, header > .hero__scrim, header > .proj-hero__scrim { transition: none; } }
+/* Zolang de cookiebalk open staat, rust de tekst op de grote beelden erbovenop (--cookie-h uit analytics.js).
+   Sticky: bij het scrollen vanzelf terug naar de gewone plaats, 32px boven de beeldrand.
+   Het donkere verloop (.hero__scrim) blijft over het hele beeld lopen en is ter hoogte van de tekst al donker. */
+@property --cookie-h { syntax: '<length>'; inherits: true; initial-value: 0px; }
+html { transition: --cookie-h 0.5s var(--ease); }
+header.hero, header.proj-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; align-items: end; padding-bottom: 32px; box-sizing: border-box; }
+header > .hero__cap, header > .proj-hero__cap, header > .hero__scroll, header > .proj-hero__scroll {
+  grid-area: 1 / 1; position: sticky; left: auto; right: auto; bottom: calc(32px + var(--cookie-h, 0px));
+}
+header > .hero__cap, header > .proj-hero__cap { margin-inline: var(--gut); }
+header > .hero__scroll, header > .proj-hero__scroll { justify-self: center; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { transition: none; } }
 .cookie__inner {
   display: flex;
   align-items: center;
