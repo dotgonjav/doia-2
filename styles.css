@@ -20,7 +20,7 @@
 --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
 --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
 --fw-light:300;--fw-regular:400;--fw-medium:500;
---fs-h1:clamp(1.5rem,2.8vw,2.4rem);--fs-h2:clamp(1.05rem,1.3vw,1.15rem);--fs-h3:1rem;--fs-h4:0.7rem;
+--fs-h1:clamp(1.5rem,2.8vw,2.4rem);--fs-h2:clamp(1.05rem,1.3vw,1.15rem);--fs-h3:1rem;--fs-h4:0.7rem;--fs-data:0.9rem;
 --fs-body:1.0625rem;--fs-small:0.9rem;--fs-mono:0.72rem;--fs-eyebrow:0.7rem;--fs-label:0.62rem;
 --ls-caps:0.12em;--ls-text:-0.02em;--ls-h1-text:-0.045em;--ls-mono:0.14em;--ls-eyebrow:0.18em;
 --lh-body:1.65;
@@ -259,7 +259,6 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
 }
 .footer__col a, .footer__col p {
   display: block;
-  font-size: 0.9rem;
   color: var(--ink-2);
   margin-bottom: 8px;
   width: fit-content;
@@ -581,6 +580,14 @@ h1, h2, h3, h4,
 /* H3: diensten, projecten, artikels, vragen */
 .svc__name, .card__title, .proj-meta__title, .post__title, .author__name, .qa__q, .cookie-prefs__title,
 .ds-svc__name, .ds-card__title, .ds-step__name, .ds-qa__q { font-weight: 400; font-size: var(--fs-h3); line-height: 1.6; }
+
+/* Vragen in het formulier, stappen in de FAQ en partijen in de voorwaarden: zelfde stijl als H3 */
+.wiz__ask, .qa__step, .legal .party p:first-child strong { font-family: var(--mono); font-weight: 400; font-size: var(--fs-h3); line-height: 1.6; letter-spacing: var(--ls-text); color: var(--ink); }
+
+/* Gegevens, geen paragrafen: adres, links in de footer, projectgegevens, datum, keuzevakjes */
+.footer__col a, .footer__col p, .info__block p, .info__block a, .specs .v, .art-aside dd, .opt__v, .opt__s, .wiz__pc-out {
+  font-family: var(--mono); font-weight: 400; font-size: var(--fs-data); letter-spacing: var(--ls-text);
+}
 
 /* Korte titels in drukletters, zoals de tekst op de homepagebeelden */
 .h-display, .proj-hero__title, .h-sec, .h-lg, .block h2, .block__text h2, .wiz__q,

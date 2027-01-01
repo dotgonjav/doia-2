@@ -143,7 +143,7 @@
   function err(id, txt) { return '<p class="wiz__err" id="err-' + id + '" role="alert" hidden>' + txt + '</p>'; }
   function group(id, title, hint, body) {
     return '<div class="wiz__grp" role="group" aria-label="' + esc(title) + '" style="display:grid;gap:12px;margin-bottom:20px">' +
-      '<p style="margin:0;color:var(--ink)">' + title + (hint ? '<span class="wiz__hint" style="display:block;margin-top:6px">' + hint + '</span>' : '') + '</p>' + body + '</div>';
+      '<p class="wiz__ask">' + title + (hint ? '<span class="wiz__hint" style="display:block;margin-top:6px">' + hint + '</span>' : '') + '</p>' + body + '</div>';
   }
   function choices(f, small) {
     var other = f.opts.some(function (o) { return isOther(o.v); });

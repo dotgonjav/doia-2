@@ -65,8 +65,8 @@ Gedefinieerd als CSS-variabelen in `styles.css`:
 ## 4. Typografie
 
 Fonts geladen via Google Fonts in `styles.css`:
-- `--mono`: IBM Plex Mono (300, 400, 500) → alle titels (H1 tot H4), labels, nav, eyebrows, captions, nummers
-- `--sans`: IBM Plex Sans (300, 400, 500) → lopende tekst: paragrafen, lijsten, formuliervelden
+- `--mono`: IBM Plex Mono (300, 400, 500) → alle titels (H1 tot H4), vragen en velden in het formulier, adres en links in de footer, project- en artikelgegevens (`--fs-data`, 0.9rem), labels, nav, eyebrows, captions, nummers
+- `--sans`: IBM Plex Sans (300, 400, 500) → enkel paragrafen en lijsten in lopende tekst
 
 **Klassen** (nooit opnieuw definiëren - gebruik altijd deze):
 - Titelstijlen staan op één plek, onderaan `styles.css`. Elk niveau heeft één grootte en één dikte:
