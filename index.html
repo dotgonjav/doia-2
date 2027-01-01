@@ -249,8 +249,9 @@
   .hero__intro {
     font-family: var(--mono); font-weight: 400; text-transform: uppercase;
     letter-spacing: 0.14em; font-size: 0.78rem; line-height: 1.8;
-    max-width: 54ch; text-wrap: pretty;
+    text-wrap: pretty;
   }
+  @media (max-width: 600px) { .hero__intro br { display: none; } }
 
   /* ethos */
   .ethos { display: grid; gap: var(--sp-m); padding-block: var(--sp-xl); }
@@ -360,7 +361,7 @@
     <h1 class="visually-hidden">Studio DOIA, interieurarchitect in België</h1>
     <div class="hero__intro" lang="en">
       <p>Studio DOIA.</p>
-      <p>Interior architect drawn to stillness and tactility. I craft spaces that soften the noise, age with grace and anchor the everyday.</p>
+      <p>Interior architecture office drawn to stillness <br />and tactility. We craft spaces that soften <br />the noise, age with grace and anchor the everyday.</p>
     </div>
   </div>
   <div class="hero__scroll"><span>Scroll</span><span class="arrow">↓</span></div>
