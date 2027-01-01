@@ -21,7 +21,7 @@ Elke aanpassing - groot of klein - moet deze regels respecteren.
 ## 2. Taal & stem
 
 - **Primaire taal**: Nederlands (NL). Alle publieke copy in het Nederlands.
-- **Concept** (januari 2027): *"Elke ruimte heeft een vast midden."* / *"Every space has a fixed centre."* Het komt uit de ger, de nomadische tent waar alles rond een vast midden gebeurt: eerst het midden van iemands leven zoeken, dan de ruimte errond bouwen.
+- **Concept**: *"Geïnspireerd door natuur en ritueel."* Rituelen geven de vorm, natuur geeft materiaal en licht. Teksten moeten kloppen voor elk type ruimte (woning, kantoor, winkel, hotel). Het "vaste midden" hoort enkel bij het project Ger, niet bij de studio als geheel.
 - **Stem**: klantgericht, met **"u"**. Studio DOIA spreekt als **"we/wij"**, nooit als "ik". Zeg daarbij altijd duidelijk dat elk project met **één interieurarchitect van begin tot einde** werkt. De Engelse introtekst op de homepagebeelden geeft de toon aan.
 - **Tone of voice**: concreet, zintuiglijk, stellig en rustig. Geen buzzwords ("synergy", "passionated", "innovative").
 - **Drie kernboodschappen** (altijd herkenbaar aanwezig):
