@@ -598,3 +598,14 @@ h1, h2, h3, h4,
 /* H4: klein opschrift, zelfde stem als de tekst op de homepagebeelden */
 .footer__col h4, .info__block h4 { font-weight: 400; font-size: var(--fs-h4); line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; }
 .legal p, .legal li { overflow-wrap: break-word; }
+
+/* Projectpagina: doorklikken naar het volgende project */
+.proj-next { display: grid; gap: var(--sp-m); padding-bottom: var(--sp-xl); }
+@media (min-width: 860px) { .proj-next { grid-template-columns: 1fr 1fr; align-items: start; } }
+.proj-next__link { display: grid; gap: 16px; color: inherit; text-decoration: none; }
+.proj-next__link .frame { aspect-ratio: 3 / 2; }
+.proj-next__link:hover .frame img { transform: scale(1.035); }
+.proj-next__name { border-bottom: 1px solid transparent; transition: border-color .4s var(--ease); }
+.proj-next__link:hover .proj-next__name, .proj-next__link:focus-visible .proj-next__name { border-color: var(--ink); }
+.proj-next__arrow { display: inline-block; transition: transform .4s var(--ease); }
+.proj-next__link:hover .proj-next__arrow { transform: translateX(6px); }
