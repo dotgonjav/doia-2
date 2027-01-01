@@ -58,7 +58,8 @@
 
   /* ---------- Stappen ---------- */
   var S = [
-    { id: 'project', fields: ['type', 'locatie', 'budget'], q: EN ? 'Tell me briefly about your project' : 'Vertel kort over uw project' },
+    { id: 'project', fields: ['type', 'locatie', 'budget'], q: EN ? 'A no-obligation introduction' : 'Vrijblijvende kennismaking',
+      intro: EN ? 'Answer a few short questions about your project. I will then contact you personally to plan a first conversation at your place.' : 'Beantwoord enkele korte vragen over uw project. Daarna neem ik zelf contact op om een eerste gesprek bij u te plannen.' },
     { id: 'contact', fields: ['bericht', 'bron'], contact: true, q: EN ? 'How can I reach you?' : 'Hoe kan ik u bereiken?' }
   ];
 
@@ -192,7 +193,7 @@
   /* ---------- Tonen ---------- */
   function render(focus) {
     var s = S[i], h;
-    h = '<h2 class="wiz__q">' + s.q + '</h2>';
+    h = '<div class="wiz__head"><h2 class="wiz__q">' + s.q + '</h2>' + (s.intro ? '<p class="wiz__intro">' + s.intro + '</p>' : '') + '</div>';
     if (s.contact) h += contactFields();
     else h += s.fields.map(function (id) {
       var f = Q[id];
