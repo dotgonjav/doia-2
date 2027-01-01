@@ -148,10 +148,20 @@
   var barEl = null;
   var prefsEl = null;
 
+  /* Hoogte van de balk doorgeven aan styles.css (--cookie-h), zodat de tekst
+     onderaan de grote beelden erboven staat en na de keuze weer zakt. */
+  var barWatch = null;
+  function liftContent() {
+    document.documentElement.style.setProperty('--cookie-h', (barEl ? barEl.offsetHeight : 0) + 'px');
+  }
+
   function removeBar() {
     if (!barEl) return;
     barEl.classList.remove('is-open');
     var b = barEl; barEl = null;
+    if (barWatch) { barWatch.disconnect(); barWatch = null; }
+    window.removeEventListener('resize', liftContent);
+    liftContent();
     setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 500);
   }
 
@@ -178,7 +188,13 @@
       finish({ analytics: false, marketing: false });
     });
     barEl.querySelector('[data-cc="prefs"]').addEventListener('click', openPrefs);
-    setTimeout(function () { barEl.classList.add('is-open'); }, 40);
+    setTimeout(function () {
+      if (!barEl) return;
+      barEl.classList.add('is-open');
+      liftContent();
+      if ('ResizeObserver' in window) { barWatch = new ResizeObserver(liftContent); barWatch.observe(barEl); }
+      window.addEventListener('resize', liftContent);
+    }, 40);
   }
 
   /* ---- Tweede laag: voorkeuren-paneel ----------------------------------- */
