@@ -59,7 +59,7 @@
   /* ---------- Stappen ---------- */
   var S = [
     { id: 'project', fields: ['type', 'locatie', 'budget'], q: EN ? 'A no-obligation introduction' : 'Vrijblijvende kennismaking',
-      intro: EN ? 'Answer a few short questions about your project. I will then contact you personally to plan a first conversation at your place.' : 'Beantwoord enkele korte vragen over uw project. Daarna neem ik zelf contact op om een eerste gesprek bij u te plannen.' },
+      intro: EN ? 'Answer a few short questions about your project. I will then contact you personally to plan a first conversation, at your place or online.' : 'Beantwoord enkele korte vragen over uw project. Daarna neem ik zelf contact op om een eerste gesprek te plannen, ter plaatse bij u of online.' },
     { id: 'contact', fields: ['bericht', 'bron'], contact: true, q: EN ? 'How can I reach you?' : 'Hoe kan ik u bereiken?' }
   ];
 
