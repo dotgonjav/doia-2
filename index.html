@@ -289,22 +289,25 @@
     padding: var(--sp-m); border: 1px solid var(--line); background: var(--paper);
     transition: border-color 0.5s var(--ease), background 0.5s var(--ease);
   }
-  .svc__head { display: grid; grid-template-rows: 1fr auto; gap: var(--sp-s); padding-bottom: var(--sp-s); border-bottom: 1px solid var(--line); }
-  .svc__cta { display: inline-flex; gap: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs-h4); color: var(--ink); transition: gap 0.4s var(--ease), color 0.4s var(--ease); }
-  .svc__desc { color: var(--ink-2); max-width: 46ch; }
-  .svc__price {
-    font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--ink); text-align: right;
+  .svc__head { padding-bottom: var(--sp-s); border-bottom: 1px solid var(--line); }
+  /* CTA in het kader: zelfde zwarte knop als onderaan, draait om naar licht wanneer het kader donker wordt */
+  .svc__cta {
+    display: flex; justify-content: center; align-items: center; gap: 12px; text-align: center;
+    background: var(--ink); color: var(--paper); border: 1px solid var(--ink); padding: 16px 12px;
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem;
+    transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
   }
-  .svc__fee { font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
-  .svc__head, .svc__name, .svc__fee, .svc__desc { transition: color 0.4s var(--ease), border-color 0.4s var(--ease); }
+  .svc__desc { color: var(--ink-2); max-width: 46ch; }
+  .svc__head, .svc__name, .svc__desc { transition: color 0.4s var(--ease), border-color 0.4s var(--ease); }
+  /* smalle kolommen: knoptekst blijft op één lijn */
+  @media (min-width: 820px) and (max-width: 1099px) { .svc { padding-inline: var(--sp-s); } .svc__cta { padding-inline: 0; gap: 0; letter-spacing: 0.1em; } }
   /* hover: kader in de donkere kleur van de CTA-knop, tekst licht (niet op aanraakschermen, daar blijft hover hangen) */
   @media (hover: hover) {
     .svc:hover { border-color: var(--ink); background: var(--ink); }
     .svc:hover .svc__head { border-color: var(--ink-2); }
-    .svc:hover .svc__name, .svc:hover .svc__cta { color: var(--paper); }
-    .svc:hover .svc__fee, .svc:hover .svc__desc { color: var(--line-2); }
-    .svc:hover .svc__cta { gap: 16px; }
+    .svc:hover .svc__name { color: var(--paper); }
+    .svc:hover .svc__desc { color: var(--line-2); }
+    .svc:hover .svc__cta { background: var(--paper); border-color: var(--paper); color: var(--ink); }
   }
   .svc:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
@@ -414,13 +417,13 @@
     </div>
     <div class="services__list">
       <a class="svc reveal" href="/contact">
-        <div class="svc__head"><span class="svc__name">Kennismaking</span><span class="svc__fee">Vrijblijvend</span></div>
-        <p class="svc__desc">Alles begint met een gesprek. U vertelt hoe u leeft, werkt of gasten ontvangt, en wat de ruimte mag betekenen. Wij luisteren, en vertellen hoe we werken. Daarna ontvangt u een offerte op maat voor Ontwerp of Ontwerp met begeleiding.</p><span class="svc__cta">Plan een kennismaking →</span></a>
+        <div class="svc__head"><span class="svc__name">Kennismaking</span></div>
+        <p class="svc__desc">Alles begint met een vrijblijvend gesprek. U vertelt hoe u leeft, werkt of gasten ontvangt, en wat de ruimte mag betekenen. Wij luisteren, en vertellen hoe we werken. Daarna ontvangt u een offerte op maat voor Ontwerp of Ontwerp met begeleiding.</p><span class="svc__cta">Plan een kennismaking →</span></a>
       <a class="svc reveal d1" href="/contact?dienst=ontwerp">
-        <div class="svc__head"><span class="svc__name">Ontwerp</span><span class="svc__fee">Prijs op offerte</span></div>
+        <div class="svc__head"><span class="svc__name">Ontwerp</span></div>
         <p class="svc__desc">Na de opmeting krijgt uw ruimte vorm, tot in het detail. We werken een volledig concept uit: plannen van de bestaande en nieuwe toestand, doorsnedes, 3D-visualisaties, een materiaal- en kleurplan en een verlichtingsplan. Twee revisierondes zijn inbegrepen.</p><span class="svc__cta">Plan een kennismaking →</span></a>
       <a class="svc reveal d2" href="/contact?dienst=begeleiding">
-        <div class="svc__head"><span class="svc__name">Ontwerp met begeleiding</span><span class="svc__fee">Prijs op offerte</span></div>
+        <div class="svc__head"><span class="svc__name">Ontwerp met begeleiding</span></div>
         <p class="svc__desc">Alles uit Ontwerp, en de rust dat iemand over de uitvoering waakt. We maken de meetstaat, verzorgen de aanbesteding, vergelijken de offertes en volgen de werf op tot en met de oplevering, in nauwe samenwerking met een ervaren aannemer of werfleider.</p><span class="svc__cta">Plan een kennismaking →</span></a>
     </div>
   </section>
