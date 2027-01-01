@@ -11,14 +11,12 @@
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        // blok hoger dan het scherm: 12% wordt nooit gehaald, dus meteen tonen
-        var hoog = e.boundingClientRect.height > window.innerHeight;
-        if (e.isIntersecting && (hoog || e.intersectionRatio >= 0.12)) {
+        if (e.isIntersecting) {
           e.target.classList.add('is-visible');
           io.unobserve(e.target);
         }
       });
-    }, { threshold: [0, 0.12], rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px 6% 0px' }); // start net voor het blok in beeld komt, ook bij hoge blokken
     els.forEach(function (el) { io.observe(el); });
   }
 

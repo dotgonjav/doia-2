@@ -231,7 +231,7 @@
   .hero .frame { position: absolute; inset: 0; }
   .hero__scrim {
     position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(0,0,0,.52) 0%, rgba(0,0,0,.46) 7%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 45%, rgba(0,0,0,.64) 100%);
+    background: linear-gradient(to bottom, rgba(0,0,0,.52) 0%, rgba(0,0,0,.46) 7%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 45%, rgba(0,0,0,.64) calc(100% - var(--cookie-h, 0px)));
   }
   .hero__cap { position: absolute; left: var(--gut); right: var(--gut); bottom: 32px; z-index: 3; color: #fff; }
   .hero__statement {
@@ -352,7 +352,7 @@
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav is-shown is-over">
   <a href="/en/" class="nav__brand">Studio DOIA</a>
   <div class="nav__menu">
     <a href="/en/work">Work</a>
