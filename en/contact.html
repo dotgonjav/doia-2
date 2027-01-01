@@ -175,6 +175,8 @@
   .wiz__stage { display: grid; gap: var(--sp-s); animation: wizIn 0.5s var(--ease); }
   @keyframes wizIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .wiz__q { font-weight: 300; letter-spacing: -0.01em; line-height: 1.1; font-size: clamp(1.5rem, 3vw, 2.3rem); }
+  .wiz__head { display: grid; gap: var(--sp-s); align-content: start; }
+  .wiz__intro { color: var(--ink-2); font-weight: 300; line-height: 1.6; max-width: 44ch; margin-bottom: var(--sp-s); text-wrap: balance; }
   .wiz__hint { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.62rem; color: var(--ink-3); }
   .wiz__opts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
   .opt { display: flex; gap: 16px; align-items: flex-start; text-align: left; background: transparent; border: 1px solid var(--line); padding: 16px; font: inherit; color: var(--ink); cursor: pointer; border-radius: 0; transition: border-color 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease); }
@@ -206,8 +208,8 @@
   @media (min-width: 860px) {
     .wiz__stage { grid-template-columns: 1fr 1fr; column-gap: var(--sp-m); }
     .wiz__stage > * { grid-column: 2; }
-    .wiz__stage > .wiz__q { grid-column: 1; grid-row: 1; }
-    .wiz__stage > .wiz__q + * { grid-row: 1; }
+    .wiz__stage > .wiz__head { grid-column: 1; grid-row: 1; }
+    .wiz__stage > .wiz__head + * { grid-row: 1; }
     .wiz__nav, .form__error { margin-left: calc(50% + var(--sp-m) / 2); }
   }
 
@@ -298,6 +300,6 @@
 </footer>
 <script src="../app.js"></script>
 <script src="../lang.js" defer></script>
-<script src="../contact-wizard.js?v=20261230b"></script>
+<script src="../contact-wizard.js?v=20270101"></script>
 </body>
 </html>
