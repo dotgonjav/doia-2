@@ -21,7 +21,8 @@ Elke aanpassing - groot of klein - moet deze regels respecteren.
 ## 2. Taal & stem
 
 - **Primaire taal**: Nederlands (NL). Alle publieke copy in het Nederlands.
-- **Stem**: klantgericht - de klant staat altijd voorop. Spreek de lezer rechtstreeks aan met **"u"** ("uw thuis", "u werkt samen met één interieurarchitect"). De eerste persoon enkelvoud ("ik") blijft toegestaan wáár het over vakmanschap, visie of begeleiding gaat ("ik luister", "alles wat ik voor u maak"), maar open en kader vanuit de klant, niet vanuit "ik". Nooit "we" of "onze studio".
+- **Concept** (januari 2027): *"Elke ruimte heeft een vast midden."* / *"Every space has a fixed centre."* Het komt uit de ger, de nomadische tent waar alles rond een vast midden gebeurt: eerst het midden van iemands leven zoeken, dan de ruimte errond bouwen.
+- **Stem**: klantgericht, met **"u"**. Studio DOIA spreekt als **"we/wij"**, nooit als "ik". Zeg daarbij altijd duidelijk dat elk project met **één interieurarchitect van begin tot einde** werkt. De Engelse introtekst op de homepagebeelden geeft de toon aan.
 - **Tone of voice**: concreet, zintuiglijk, stellig en rustig. Geen buzzwords ("synergy", "passionated", "innovative").
 - **Drie kernboodschappen** (altijd herkenbaar aanwezig):
   1. *"Geïnspireerd door natuur en ritueel."*
@@ -174,7 +175,7 @@ Gedeelde bestanden (nooit per pagina dupliceren):
 - Geen afgeronde hoeken op containers (enkel op knoppen als dat zo is gedefineerd - hier: geen).
 - Geen gradiëntachtergronden (enkel de hero-scrim is toegestaan).
 - Geen nieuwe kleuren buiten de CSS-variabelen.
-- Geen "we" of "onze" in de copy.
+- Geen "ik" of "mijn" in de copy (wel "we/wij/ons").
 - Geen "Dulguun Otgonjav Interior Architect" meer als merknaam - dat is de oude handelsnaam.
 - Geen `position: absolute` voor lay-out (enkel voor hero overlays).
 - Geen inline `margin` tussen siblings - altijd `gap` in flex/grid.
@@ -190,7 +191,7 @@ Gedeelde bestanden (nooit per pagina dupliceren):
 2. **Gebruik `str_replace_edit`** voor gerichte aanpassingen - geen volledige herschrijvingen tenzij nodig.
 3. **Respecteer het grid**: pas kolommen aan via de bestaande breakpoints.
 4. **Nieuwe secties**: volg het patroon `.shell` + `.block` of `.shell` + eigen sectie-class met `border-top: 1px solid var(--line)`.
-5. **Nieuwe copy**: altijd Nederlands, eerste persoon, binnen de tone of voice.
+5. **Nieuwe copy**: altijd NL en EN, in de wij-vorm, binnen de tone of voice.
 6. **Screenshot** om te verifiëren bij twijfel over uitlijning.
 7. **NL en EN altijd samen**: elke NL-pagina heeft een EN-tegenhanger in `/en/` met identieke structuur (zelfde tags, classes, grid, reveal-delays). Wijzig je de ene, wijzig dan de andere in dezelfde beweging. Enige toegestane afwijking: het `.note-binding`-kader op de EN juridische pagina's.
 

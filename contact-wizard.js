@@ -42,13 +42,13 @@
     type: { label: 'Type of property', q: 'What type of property is it?', opts: ['House', 'Apartment', 'Hotel', 'Restaurant', 'Bar', 'Office', 'Other'] },
     locatie: { label: 'Location', q: 'Where is the project located?', ph: 'E.g. 2000' },
     budget: { label: 'Budget', q: 'What building budget do you roughly have in mind, excluding fees?', opts: ['Under € 75,000', '€ 75,000 – 150,000', 'Over € 150,000', 'Not sure yet'] },
-    bericht: { label: 'Message', q: 'What would you like to talk about?', ph: 'E.g. your plans, the space, questions about how I work' },
+    bericht: { label: 'Message', q: 'What would you like to talk about?', ph: 'E.g. your plans, the space, questions about how we work' },
     bron: { label: 'Source', q: 'How did you hear about Studio DOIA?', opts: ['Google', 'Google Maps', 'Instagram', 'LinkedIn', 'Word of mouth', 'Other'] }
   } : {
     type: { label: 'Type pand', q: 'Om wat voor pand gaat het?', opts: ['Huis', 'Appartement', 'Hotel', 'Restaurant', 'Bar', 'Kantoor', 'Ander'] },
     locatie: { label: 'Locatie', q: 'Waar bevindt het project zich?', ph: 'Bv. 2000' },
     budget: { label: 'Budget', q: 'Welk bouwbudget heeft u ongeveer voor ogen, exclusief ereloon?', opts: ['Minder dan 75.000\u00a0€', '75.000 – 150.000\u00a0€', 'Meer dan 150.000\u00a0€', 'Weet ik nog niet'] },
-    bericht: { label: 'Bericht', q: 'Waarover wilt u het graag hebben?', ph: 'Bv. uw plannen, de ruimte, vragen over mijn werkwijze' },
+    bericht: { label: 'Bericht', q: 'Waarover wilt u het graag hebben?', ph: 'Bv. uw plannen, de ruimte, vragen over onze werkwijze' },
     bron: { label: 'Bron', q: 'Hoe heeft u Studio DOIA leren kennen?', opts: ['Google', 'Google Maps', 'Instagram', 'LinkedIn', 'Via via', 'Ander'] }
   };
   Object.keys(Q).forEach(function (id) {
@@ -59,8 +59,8 @@
   /* ---------- Stappen ---------- */
   var S = [
     { id: 'project', fields: ['type', 'locatie', 'budget'], q: EN ? 'A no-obligation introduction' : 'Vrijblijvende kennismaking',
-      intro: EN ? 'Answer a few short questions about your project. I will then contact you personally to plan a first conversation.' : 'Beantwoord enkele korte vragen over uw project. Daarna neem ik zelf contact op om een eerste gesprek te plannen.' },
-    { id: 'contact', fields: ['bericht', 'bron'], contact: true, q: EN ? 'How can I reach you?' : 'Hoe kan ik u bereiken?' }
+      intro: EN ? 'Tell us about your project in a few short questions. We will then contact you personally to plan a first conversation.' : 'Vertel ons in enkele korte vragen over uw project. Daarna nemen we persoonlijk contact op om een eerste gesprek te plannen.' },
+    { id: 'contact', fields: ['bericht', 'bron'], contact: true, q: EN ? 'How can we reach you?' : 'Hoe kunnen we u bereiken?' }
   ];
 
   var stage = document.getElementById('wiz-stage');
