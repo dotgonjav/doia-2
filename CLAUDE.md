@@ -70,8 +70,7 @@ Fonts geladen via Google Fonts in `styles.css`:
 
 **Klassen** (nooit opnieuw definiëren - gebruik altijd deze):
 - Titelstijlen staan op één plek, onderaan `styles.css`. Elk niveau heeft één grootte en één dikte:
-  - H1 (`.h-display`, projectnaam, artikeltitel): `--fs-h1`, clamp 1.5→2.4rem, font-weight 300
-  - Slotzin boven de CTA-knop: `--fs-slot`, clamp 1.05→1.5rem, font-weight 300, drukletters
+  - H1 (`.h-display`, projectnaam, artikeltitel, slotzin): `--fs-h1`, clamp 1.5→2.4rem, font-weight 300
   - H2 (`.h-sec`, tussentitels in lange teksten): `--fs-h2`, clamp 1.05→1.15rem, font-weight 400
   - H3 (diensten, projecten, artikels in lijst): `--fs-h3`, 1rem, font-weight 400
   - FAQ-vragen: 0.78rem, letter-spacing 0.14em, drukletters, zoals het menu; stapnamen in een antwoord zoals H4
@@ -82,7 +81,7 @@ Fonts geladen via Google Fonts in `styles.css`:
 
 **Regels**:
 - Body copy altijd Plex Sans, font-weight 400, 1.0625rem, line-height 1.65, kleur `--ink-2`. Overal identiek: geen vet, geen cursief, geen donkerdere accentzin in een paragraaf.
-- Headings altijd Plex Mono. Paginatitels, sectietitels, diensten, projecten, FAQ-vragen, de slotzin en H4 in kleine drukletters, letter-spacing 0.12em tot 0.14em. Artikeltitels en tussentitels in lange teksten in gewone letters, letter-spacing negatief (-0.02em tot -0.045em).
+- Headings altijd Plex Mono. Paginatitels, sectietitels, diensten, projecten, FAQ-vragen en H4 in kleine drukletters, letter-spacing 0.12em tot 0.14em. Artikeltitels, tussentitels in lange teksten en de slotzin in gewone letters, letter-spacing negatief (-0.02em tot -0.045em).
 - Nooit bold (700) gebruiken - maximaal 500 voor wordmark.
 - Minimale font-size: 0.7rem voor labels; 1rem voor leestekst.
 
