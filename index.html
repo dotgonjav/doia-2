@@ -291,15 +291,23 @@
     transition: border-color 0.5s var(--ease), background 0.5s var(--ease);
   }
   .svc__head { display: grid; grid-template-rows: 1fr auto; gap: var(--sp-s); padding-bottom: var(--sp-s); border-bottom: 1px solid var(--line); }
-  .svc:hover { border-color: var(--ink-3); background: var(--paper-2); }
   .svc__cta { display: inline-flex; gap: 12px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.68rem; color: var(--ink); transition: gap 0.4s var(--ease), color 0.4s var(--ease); }
-  .svc:hover .svc__cta { gap: 16px; color: var(--ink); }
   .svc__desc { color: var(--ink-2); max-width: 46ch; }
   .svc__price {
     font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em;
     text-transform: uppercase; color: var(--ink); text-align: right;
   }
   .svc__fee { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+  .svc__head, .svc__name, .svc__fee, .svc__desc { transition: color 0.4s var(--ease), border-color 0.4s var(--ease); }
+  /* hover: kader in de donkere kleur van de CTA-knop, tekst licht (niet op aanraakschermen, daar blijft hover hangen) */
+  @media (hover: hover) {
+    .svc:hover { border-color: var(--ink); background: var(--ink); }
+    .svc:hover .svc__head { border-color: var(--ink-2); }
+    .svc:hover .svc__name, .svc:hover .svc__cta { color: var(--paper); }
+    .svc:hover .svc__fee, .svc:hover .svc__desc { color: var(--line-2); }
+    .svc:hover .svc__cta { gap: 16px; }
+  }
+  .svc:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
   /* faq */
   .faq { padding-block: var(--sp-xl); padding-top: 0; }
