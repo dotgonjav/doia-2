@@ -223,7 +223,7 @@
   .hero .frame { position: absolute; inset: 0; }
   .hero__scrim {
     position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(0,0,0,.20) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 56%, rgba(0,0,0,.40) 100%);
+    background: linear-gradient(to bottom, rgba(0,0,0,.20) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 45%, rgba(0,0,0,.64) 100%);
   }
   .hero__cap { position: absolute; left: var(--gut); right: var(--gut); bottom: 32px; z-index: 3; color: #fff; }
   .hero__statement {
@@ -245,17 +245,12 @@
   @keyframes scrollNudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
   @media (max-width: 1180px) { .hero__scroll { display: none; } }
 
-  /* tekst op het eerste beeld: verschijnt en verdwijnt samen met dat beeld */
-  .hero__slide:first-child::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,.40) 100%);
-  }
+  /* tekst op de beelden: blijft staan terwijl de beelden wisselen */
   .hero__intro {
     font-family: var(--mono); font-weight: 400; text-transform: uppercase;
     letter-spacing: 0.14em; font-size: 0.78rem; line-height: 1.8;
-    max-width: 54ch; text-wrap: pretty; transition: opacity 1.6s var(--ease);
+    max-width: 54ch; text-wrap: pretty;
   }
-  .hero:has(.hero__slide:first-child:not(.is-active)) .hero__intro { opacity: 0; }
 
   /* ethos */
   .ethos { display: grid; gap: var(--sp-m); padding-block: var(--sp-xl); }
