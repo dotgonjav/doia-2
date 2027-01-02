@@ -65,7 +65,7 @@ Gedefinieerd als CSS-variabelen in `styles.css`:
 ## 4. Typografie
 
 Fonts geladen via Google Fonts in `styles.css`:
-- `--mono`: IBM Plex Mono (300, 400, 500) → alle titels (H1 tot H4), vragen en velden in het formulier, adres en links in de footer, project- en artikelgegevens (`--fs-data`, 0.9rem), labels, nav, eyebrows, captions, nummers
+- `--mono`: IBM Plex Mono (300, 400, 500) → alle titels (H1 tot H4), vragen en velden in het formulier, de volledige footer, project- en artikelgegevens (`--fs-data`, 0.9rem), labels, nav, eyebrows, captions, nummers
 - `--sans`: IBM Plex Sans (300, 400, 500) → enkel paragrafen en lijsten in lopende tekst
 
 **Klassen** (nooit opnieuw definiëren - gebruik altijd deze):
@@ -77,7 +77,7 @@ Fonts geladen via Google Fonts in `styles.css`:
   - FAQ-vragen: 0.78rem, letter-spacing 0.14em, drukletters, zoals het menu; stapnamen in een antwoord zoals H4
   - H4 (kleine opschriften): `--fs-h4`, 0.7rem, font-weight 400
 - `.lead` → intro-alinea's, zelfde stijl als elke paragraaf, max-width 44ch
-- Kleine labels en bijschriften (`.eyebrow`, `.cap`, datums, footer, formulier): mono uppercase, `--fs-h4` (0.7rem), letter-spacing 0.14em, kleur `--ink-2`. Niet `--ink-3`: te licht voor kleine tekst
+- Kleine labels en bijschriften (`.eyebrow`, `.cap`, datums, formulier): mono uppercase, `--fs-h4` (0.7rem), letter-spacing 0.14em, kleur `--ink-2`. Niet `--ink-3`: te licht voor kleine tekst
 - `.mono` → zelfde stijl als de kleine labels. Knoptekst is overal 0.72rem
 
 **Regels**:
@@ -116,6 +116,7 @@ Fonts geladen via Google Fonts in `styles.css`:
 
 ### Footer
 - Altijd 2-koloms grid (Studio-info links, Pagina's rechts) + `.footer__bottom`.
+- Alle tekst in één stijl, zoals het menu: Plex Mono 400, 0.78rem, letter-spacing 0.14em, drukletters, kleur `--ink-2`. Ook het woordmerk, de opschriften en de copyrightregel.
 - Inhoud: adres, email, telefoon, Instagram, LinkedIn, BTW-nummer.
 - Vaste footer-info:
   - Adres: Heidijk 17, B-2860 Sint-Katelijne-Waver, België

@@ -246,22 +246,21 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
   grid-template-columns: 1fr 1fr;
   gap: 40px 24px;
 }
+/* Alle footertekst: één stijl, dezelfde letter als het menu */
+.footer, .footer__brand, .footer__col h4, .footer__col a, .footer__col p, .footer__bottom {
+  font-family: var(--mono); font-weight: 400; font-size: 0.78rem; line-height: 1.65;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2);
+}
+@media (max-width: 374px) { .footer { grid-template-columns: 1fr; } }
 .footer__brand {
-  font-family: var(--mono);
-  font-weight: 500;
-  letter-spacing: 0.28em;
-  font-size: 1.1rem;
-  text-transform: uppercase;
   grid-column: 1 / -1;
   margin-bottom: var(--sp-m);
 }
 .footer__col h4 {
-  color: var(--ink-2);
   margin-bottom: 16px;
 }
 .footer__col a, .footer__col p {
   display: block;
-  color: var(--ink-2);
   margin-bottom: 8px;
   width: fit-content;
   transition: color 0.4s var(--ease);
@@ -274,11 +273,6 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  font-family: var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: var(--fs-h4);
-  color: var(--ink-2);
 }
 
 /* =========================================================================
@@ -601,8 +595,8 @@ section.cta h2, section.proj-cta h2, section.blog-cta h2 { max-width: 36ch; }
 /* Vragen in het formulier en partijen in de voorwaarden: zelfde stijl als H3 */
 .wiz__ask, .legal .party p:first-child strong { font-family: var(--mono); font-weight: 400; font-size: var(--fs-h3); line-height: 1.6; letter-spacing: var(--ls-text); color: var(--ink); }
 
-/* Gegevens, geen paragrafen: adres, links in de footer, projectgegevens, datum, keuzevakjes */
-.footer__col a, .footer__col p, .info__block p, .info__block a, .specs .v, .art-aside dd, .opt__v, .opt__s, .wiz__pc-out {
+/* Gegevens, geen paragrafen: contactgegevens, projectgegevens, datum, keuzevakjes */
+.info__block p, .info__block a, .specs .v, .art-aside dd, .opt__v, .opt__s, .wiz__pc-out {
   font-family: var(--mono); font-weight: 400; font-size: var(--fs-data); letter-spacing: var(--ls-text);
 }
 
@@ -615,7 +609,7 @@ section.cta h2, section.proj-cta h2, section.blog-cta h2 { max-width: 36ch; }
 .art-title, .nf__title { letter-spacing: var(--ls-h1-text); }
 
 /* H4: klein opschrift, zelfde stem als de tekst op de homepagebeelden */
-.footer__col h4, .info__block h4 { font-weight: 400; font-size: var(--fs-h4); line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; }
+.info__block h4 { font-weight: 400; font-size: var(--fs-h4); line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; }
 .legal p, .legal li { overflow-wrap: break-word; }
 
 /* Projectpagina: doorklikken naar het volgende project */
