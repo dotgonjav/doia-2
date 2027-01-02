@@ -100,7 +100,7 @@
   }
   function pcSet() {
     var p = prov(+st.pc);
-    st.pcOut = (st.pcGem ? st.pcGem + ' · ' : '') + p;
+    st.pcOut = (st.pcGem ? st.pcGem + ' – ' : '') + p;
     st.locatie = st.pc + ' ' + (st.pcGem ? st.pcGem + ', ' : '') + p;
   }
   function pcShow() {
