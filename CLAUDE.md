@@ -69,20 +69,15 @@ Fonts geladen via Google Fonts in `styles.css`:
 - `--sans`: IBM Plex Sans (300, 400, 500) → enkel paragrafen en lijsten in lopende tekst
 
 **Klassen** (nooit opnieuw definiëren - gebruik altijd deze):
-- Titelstijlen staan op één plek, onderaan `styles.css`. Elk niveau heeft één grootte en één dikte:
-  - H1 (`.h-display`, projectnaam, artikeltitel): `--fs-h1`, clamp 1.5→2.4rem, font-weight 300
-  - Slotzin boven de CTA-knop: `--fs-slot`, clamp 1.05→1.5rem, font-weight 300, drukletters
-  - H2 (`.h-sec`, tussentitels in lange teksten): `--fs-h2`, clamp 1.05→1.15rem, font-weight 400
-  - H3 (diensten, projecten, artikels in lijst): `--fs-h3`, 1rem, font-weight 400
-  - FAQ-vragen: 0.78rem, letter-spacing 0.14em, drukletters, zoals het menu; stapnamen in een antwoord zoals H4
-  - H4 (kleine opschriften): `--fs-h4`, 0.7rem, font-weight 400
+- Titelstijlen staan op één plek, onderaan `styles.css`. Alle titels (H1 tot H4), vragen in de FAQ en het formulier, en de slotzin hebben één stijl, dezelfde als het logo, het menu en `.hero__intro`: `--fs-title` (0.78rem), font-weight 400, letter-spacing 0.14em, drukletters. Het niveau blijkt uit plaats en witruimte, niet uit grootte
+- Stapnamen in een FAQ-antwoord: `--fs-h4` (0.7rem), zoals de kleine labels
 - `.lead` → intro-alinea's, zelfde stijl als elke paragraaf, max-width 44ch
 - Kleine labels en bijschriften (`.eyebrow`, `.cap`, datums, formulier): mono uppercase, `--fs-h4` (0.7rem), letter-spacing 0.14em, kleur `--ink-2`. Niet `--ink-3`: te licht voor kleine tekst
 - `.mono` → zelfde stijl als de kleine labels. Knoptekst is overal 0.72rem
 
 **Regels**:
 - Body copy altijd Plex Sans, font-weight 400, 1.0625rem, line-height 1.65, kleur `--ink-2`. Overal identiek: geen vet, geen cursief, geen donkerdere accentzin in een paragraaf.
-- Headings altijd Plex Mono. Paginatitels, sectietitels, diensten, projecten, FAQ-vragen, de slotzin en H4 in kleine drukletters, letter-spacing 0.12em tot 0.14em. Artikeltitels en tussentitels in lange teksten in gewone letters, letter-spacing negatief (-0.02em tot -0.045em).
+- Headings altijd Plex Mono, in drukletters, overal even groot (zie hierboven). Nooit een titel groter maken op één pagina.
 - Nooit bold (700) gebruiken - maximaal 500 voor wordmark.
 - Minimale font-size: 0.7rem voor labels; 1rem voor leestekst.
 
