@@ -20,7 +20,7 @@
 --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
 --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
 --fw-light:300;--fw-regular:400;--fw-medium:500;
---fs-h4:0.7rem;--fs-data:0.9rem;--fs-title:0.78rem;
+--fs-h4:0.7rem;--fs-title:0.78rem;
 --fs-body:1.0625rem;--fs-small:0.9rem;--fs-mono:0.72rem;--fs-eyebrow:0.7rem;--fs-label:0.62rem;
 --ls-text:-0.02em;--ls-mono:0.14em;--ls-eyebrow:0.18em;
 --lh-body:1.65;
@@ -588,9 +588,9 @@ section.cta h2, section.proj-cta h2, section.blog-cta h2 { max-width: 36ch; }
 /* Stapnamen in een FAQ-antwoord: klein opschrift */
 .qa__step { font-family: var(--mono); font-weight: 400; font-size: var(--fs-h4); line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
 
-/* Gegevens, geen paragrafen: contactgegevens, projectgegevens, datum, keuzevakjes */
+/* Gegevens, geen paragrafen: contactgegevens, projectgegevens, datum, keuzevakjes. Plex Mono staat altijd in drukletters */
 .info__block p, .info__block a, .specs .v, .art-aside dd, .opt__v, .opt__s, .wiz__pc-out {
-  font-family: var(--mono); font-weight: 400; font-size: var(--fs-data); letter-spacing: var(--ls-text);
+  font-family: var(--mono); font-weight: 400; font-size: var(--fs-title); letter-spacing: 0.14em; text-transform: uppercase;
 }
 
 .legal p, .legal li { overflow-wrap: break-word; }
