@@ -120,7 +120,8 @@
   .contact-grid { display: grid; gap: var(--sp-l); padding-bottom: var(--sp-xl); }
   .contact-form { width: 100%; }
   .contact-info { display: grid; gap: var(--sp-m); padding-top: var(--sp-l); }
-  @media (min-width: 720px) { .contact-info { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 720px) { .contact-info { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .contact-info { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .info__block h4 { color: var(--ink-2); margin-bottom: 12px; }
   .info__block p, .info__block a { color: var(--ink-2); display: block; width: fit-content; }
@@ -204,7 +205,8 @@
   .wiz__back:hover, .wiz__skip:hover { color: var(--ink); }
   .wiz__nav .submit { margin: 0 0 0 auto; }
   .wiz__back { white-space: nowrap; flex: none; }
-  @media (max-width: 719px) { .wiz__nav .submit { padding-inline: 14px; letter-spacing: 0.1em; } }
+  @media (max-width: 719px) { .wiz__nav .submit { padding-inline: 10px; letter-spacing: 0.04em; min-width: 150px; justify-content: center; } }
+  @media (max-width: 374px) { .wiz__nav { flex-wrap: wrap; } }
 
   /* zelfde twee kolommen als de andere pagina's: titel links, vragen rechts */
   @media (min-width: 860px) {

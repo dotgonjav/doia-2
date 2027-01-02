@@ -21,7 +21,7 @@
 --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
 --fw-light:300;--fw-regular:400;--fw-medium:500;
 /* één lettergrootte voor de hele site */
---fs:0.78rem;
+--fs:0.875rem;
 --ls-text:-0.02em;--ls-mono:0.14em;--ls-eyebrow:0.18em;
 --lh-body:1.65;
 --font-display:var(--mono);--font-body:var(--sans);--font-label:var(--mono);
@@ -251,6 +251,7 @@ html.has-lhint .nav{top:var(--lhint-h,0px)}
   font-family: var(--mono); font-weight: 400; font-size: var(--fs); line-height: 1.65;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2);
 }
+@media (max-width: 430px) { .footer .footer__col a, .footer .footer__col p { letter-spacing: 0.08em; } }
 @media (max-width: 374px) { .footer { grid-template-columns: 1fr; } }
 .footer__brand {
   grid-column: 1 / -1;
@@ -587,6 +588,16 @@ section.cta h2, section.proj-cta h2, section.blog-cta h2 { max-width: 36ch; }
 
 /* Stapnamen in een FAQ-antwoord: klein opschrift */
 .qa__step { font-family: var(--mono); font-weight: 400; font-size: var(--fs); line-height: 1.5; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+
+/* Smalle schermen: gegevens en knoppen blijven op één lijn */
+@media (max-width: 1099px) { .specs .k, .specs .v { padding-inline: 0; } }
+@media (max-width: 374px) {
+  section .specs, .specs.specs { grid-template-columns: 1fr; }
+  .shell.shell .btn { padding-inline: 14px; letter-spacing: 0.08em; }
+}
+/* gsm: introtekst op vier regels, zodat ze onder het lichte raam blijft als de cookiebalk openstaat */
+@media (max-width: 430px) { .hero__cap .hero__intro { letter-spacing: 0.07em; } }
+@media (max-width: 480px) { .cookie .cookie__btn { padding-inline: 6px; letter-spacing: 0.04em; } }
 
 /* Gegevens, geen paragrafen: contactgegevens, projectgegevens, datum, keuzevakjes. Plex Mono staat altijd in drukletters */
 .info__block p, .info__block a, .specs .v, .art-aside dd, .opt__v, .opt__s, .wiz__pc-out {

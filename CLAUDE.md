@@ -69,7 +69,7 @@ Fonts geladen via Google Fonts in `styles.css`:
 - `--sans`: IBM Plex Sans (300, 400, 500) → enkel paragrafen en lijsten in lopende tekst
 
 **Klassen** (nooit opnieuw definiëren - gebruik altijd deze):
-- **Eén lettergrootte voor de hele site**: `--fs` (0.78rem), dezelfde als het logo en `.hero__intro`. Nooit een andere `font-size` schrijven. Enige uitzondering: invulvelden op aanraakschermen (1rem, anders zoomt een iPhone in)
+- **Eén lettergrootte voor de hele site**: `--fs` (0.875rem, 14px), dezelfde als het logo en `.hero__intro`. Nooit een andere `font-size` schrijven. Enige uitzondering: invulvelden op aanraakschermen (1rem, anders zoomt een iPhone in)
 - Alle titels (H1 tot H4), vragen in de FAQ en het formulier, en de slotzin: font-weight 400, letter-spacing 0.14em, drukletters, kleur `--ink`. Het niveau blijkt uit plaats en witruimte
 - `.lead` → intro-alinea's, zelfde stijl als elke paragraaf, max-width 44ch
 - Kleine labels en bijschriften (`.eyebrow`, `.cap`, `.mono`, datums, formulier): zelfde letter als de titels, kleur `--ink-2`. Niet `--ink-3`: te licht voor kleine tekst
@@ -102,14 +102,14 @@ Fonts geladen via Google Fonts in `styles.css`:
 
 ### Nav
 - Positie: fixed, z-index 50. Geen blur en geen lijn: bovenaan een schermvullend beeld (homepage, projecten) doorzichtig met witte tekst (`.is-over`; op die pagina's staat `class="nav is-shown is-over"` al in de HTML, zodat er geen lichte balk flitst bij het laden), na 60px scrollen en op de andere pagina's een effen vlak in `--paper`.
-- Logo, menu en taalkeuze hebben dezelfde letter als `.hero__intro`: Plex Mono 400, 0.78rem, letter-spacing 0.14em, drukletters. Ook in het gsm-menu.
+- Logo, menu en taalkeuze hebben dezelfde letter als `.hero__intro`: Plex Mono 400, `--fs`, letter-spacing 0.14em, drukletters. Ook in het gsm-menu.
 - Wordmark links, menu rechts (Werk · Studio · Contact).
 - Hover-state: `::after` underline scaleX animatie.
 - Actieve pagina: `aria-current="page"` via `app.js initNav()`.
 
 ### Footer
 - Altijd 2-koloms grid (Studio-info links, Pagina's rechts) + `.footer__bottom`.
-- Alle tekst in één stijl, zoals het menu: Plex Mono 400, 0.78rem, letter-spacing 0.14em, drukletters, kleur `--ink-2`. Ook het woordmerk, de opschriften en de copyrightregel.
+- Alle tekst in één stijl, zoals het menu: Plex Mono 400, `--fs`, letter-spacing 0.14em, drukletters, kleur `--ink-2`. Ook het woordmerk, de opschriften en de copyrightregel.
 - Inhoud: adres, email, telefoon, Instagram, LinkedIn, BTW-nummer.
 - Vaste footer-info:
   - Adres: Heidijk 17, B-2860 Sint-Katelijne-Waver, België

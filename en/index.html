@@ -283,7 +283,7 @@
   /* services */
   .services { padding-block: var(--sp-xl); padding-top: 0; }
   .services__list { display: grid; grid-template-columns: 1fr; gap: var(--sp-s); }
-  @media (min-width: 820px) { .services__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; } .services__list .svc { grid-row: span 3; grid-template-rows: subgrid; } }
+  @media (min-width: 1000px) { .services__list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; } .services__list .svc { grid-row: span 3; grid-template-rows: subgrid; } }
   .svc {
     display: grid; grid-template-rows: auto 1fr auto; align-content: start; color: inherit; text-decoration: none; gap: var(--sp-s);
     padding: var(--sp-m); border: 1px solid var(--line); background: var(--paper);
@@ -298,8 +298,8 @@
   }
   .svc__desc { color: var(--ink-2); max-width: 46ch; }
   /* smalle kolommen: knoptekst blijft op één lijn */
-  @media (min-width: 820px) and (max-width: 1279px) { .svc { padding-inline: var(--sp-s); } .svc__cta { padding-inline: 0; gap: 0; letter-spacing: 0.04em; } }
-  @media (max-width: 359px) { .svc__cta { padding-inline: 0; gap: 0; letter-spacing: 0.04em; } }
+  @media (min-width: 1000px) and (max-width: 1399px) { .svc { padding-inline: var(--sp-s); } .svc__cta { padding-inline: 0; gap: 0; letter-spacing: 0.04em; } }
+  @media (max-width: 379px) { .svc__cta { padding-inline: 0; gap: 0; letter-spacing: 0.04em; } }
   /* hover: het kader blijft licht, enkel de knop draait om (niet op aanraakschermen, daar blijft hover hangen) */
   @media (hover: hover) { .svc__cta:hover { background: var(--paper); color: var(--ink); } }
   .svc:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
