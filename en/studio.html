@@ -88,7 +88,7 @@
 
   .lead-portrait { display: grid; gap: var(--sp-m); }
   .lead-portrait .frame { aspect-ratio: 4 / 5; }
-  .lead-portrait .role { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs-h4); color: var(--ink-2); margin-top: calc(12px - var(--sp-m)); }
+  .lead-portrait .role { font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs); color: var(--ink-2); margin-top: calc(12px - var(--sp-m)); }
   @media (min-width: 860px) {
     .lead-portrait { grid-template-columns: 1fr 1fr; }
     .lead-portrait .role { grid-row: 2; }
@@ -107,14 +107,14 @@
 
   .wide-img { aspect-ratio: 16 / 8; }
   .portrait, .wide { padding-bottom: var(--sp-xl); }
-  .wide-img-credit { display: block; margin-top: 4px; text-align: right; font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+  .wide-img-credit { display: block; margin-top: 4px; text-align: right; font-family: var(--mono); font-size: var(--fs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
 
   .cta { padding-block: var(--sp-xl); text-align: center; padding-top: 0; }
   .cta h2 { max-width: 23ch; margin: 0 auto var(--sp-m); }
   .btn {
     display: inline-flex; align-items: center; gap: 12px;
     background: var(--ink); color: var(--paper);
-    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem;
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs);
     border: 1px solid var(--ink); padding: 16px 32px; cursor: pointer;
     transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), gap 0.4s var(--ease);
   }

@@ -69,17 +69,15 @@ Fonts geladen via Google Fonts in `styles.css`:
 - `--sans`: IBM Plex Sans (300, 400, 500) → enkel paragrafen en lijsten in lopende tekst
 
 **Klassen** (nooit opnieuw definiëren - gebruik altijd deze):
-- Titelstijlen staan op één plek, onderaan `styles.css`. Alle titels (H1 tot H4), vragen in de FAQ en het formulier, en de slotzin hebben één stijl, dezelfde als het logo, het menu en `.hero__intro`: `--fs-title` (0.78rem), font-weight 400, letter-spacing 0.14em, drukletters. Het niveau blijkt uit plaats en witruimte, niet uit grootte
-- Stapnamen in een FAQ-antwoord: `--fs-h4` (0.7rem), zoals de kleine labels
+- **Eén lettergrootte voor de hele site**: `--fs` (0.78rem), dezelfde als het logo en `.hero__intro`. Nooit een andere `font-size` schrijven. Enige uitzondering: invulvelden op aanraakschermen (1rem, anders zoomt een iPhone in)
+- Alle titels (H1 tot H4), vragen in de FAQ en het formulier, en de slotzin: font-weight 400, letter-spacing 0.14em, drukletters, kleur `--ink`. Het niveau blijkt uit plaats en witruimte
 - `.lead` → intro-alinea's, zelfde stijl als elke paragraaf, max-width 44ch
-- Kleine labels en bijschriften (`.eyebrow`, `.cap`, datums, formulier): mono uppercase, `--fs-h4` (0.7rem), letter-spacing 0.14em, kleur `--ink-2`. Niet `--ink-3`: te licht voor kleine tekst
-- `.mono` → zelfde stijl als de kleine labels. Knoptekst is overal 0.72rem
+- Kleine labels en bijschriften (`.eyebrow`, `.cap`, `.mono`, datums, formulier): zelfde letter als de titels, kleur `--ink-2`. Niet `--ink-3`: te licht voor kleine tekst
 
 **Regels**:
-- Body copy altijd Plex Sans, font-weight 400, 1.0625rem, line-height 1.65, kleur `--ink-2`. Overal identiek: geen vet, geen cursief, geen donkerdere accentzin in een paragraaf.
+- Body copy altijd Plex Sans, font-weight 400, `--fs`, line-height 1.65, kleur `--ink-2`. Overal identiek: geen vet, geen cursief, geen donkerdere accentzin in een paragraaf.
 - Headings altijd Plex Mono, in drukletters, overal even groot (zie hierboven). Nooit een titel groter maken op één pagina.
 - Nooit bold (700) gebruiken - maximaal 500 voor wordmark.
-- Minimale font-size: 0.7rem voor labels; 1rem voor leestekst.
 
 ---
 

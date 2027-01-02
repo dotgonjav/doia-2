@@ -86,12 +86,12 @@
     display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
   }
   .proj-hero__title { color: #fff; }
-  .proj-hero__meta { font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.80); text-align: right; }
+  .proj-hero__meta { font-family: var(--mono); font-size: var(--fs); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,.80); text-align: right; }
 
   .proj-hero__scroll {
     position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
     z-index: 3; color: rgba(255,255,255,.72); pointer-events: none;
-    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs-h4);
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs);
     display: inline-flex; align-items: center; gap: 8px;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -104,7 +104,7 @@
   .specs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: var(--sp-xl); }
   @media (min-width: 700px) { .specs { grid-template-columns: repeat(4,minmax(0,1fr)); } }
   .specs div { background: var(--paper); padding: var(--sp-s); }
-  .specs .k { font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
+  .specs .k { font-family: var(--mono); font-size: var(--fs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
   .specs .v { color: var(--ink-2); }
 
   /* intro */
@@ -125,7 +125,7 @@
   @media (min-width: 680px) { .g-trio { grid-template-columns: 1.1fr 0.9fr; } }
   .g-trio .frame:first-child { aspect-ratio: 4 / 5; }
   .g-trio .frame:last-child { aspect-ratio: 4 / 5; }
-  .cap { font-family: var(--mono); font-size: var(--fs-h4); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-top: 8px; }
+  .cap { font-family: var(--mono); font-size: var(--fs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-top: 8px; }
 
   /* materials note */
   .note { padding-block: var(--sp-xl); display: grid; gap: var(--sp-m); padding-top: 0; }
@@ -139,7 +139,7 @@
   .btn {
     display: inline-flex; align-items: center; gap: 12px;
     background: var(--ink); color: var(--paper);
-    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem;
+    font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: var(--fs);
     border: 1px solid var(--ink); padding: 16px 32px; cursor: pointer;
     transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), gap 0.4s var(--ease);
   }
