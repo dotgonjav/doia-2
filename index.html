@@ -260,6 +260,13 @@
     text-wrap: pretty;
   }
   @media (max-width: 600px) { .hero__intro br { display: none; } }
+  /* gsm met open cookiebalk: de tekst schuift omhoog tot over het lichte raam, dus daar een donkere band achter */
+  @media (max-width: 600px) {
+    .hero__scrim::after {
+      content: ""; position: absolute; inset: auto 0 var(--cookie-h, 0px); height: min(var(--cookie-h, 0px), 240px);
+      background: linear-gradient(to top, rgba(0,0,0,.58) 0%, rgba(0,0,0,.58) 70%, rgba(0,0,0,0) 100%);
+    }
+  }
 
   /* ethos */
   .ethos { display: grid; gap: var(--sp-m); padding-block: var(--sp-xl); }
@@ -368,8 +375,8 @@
   <div class="hero__scrim"></div>
   <div class="hero__cap">
     <h1 class="visually-hidden">Studio DOIA, interieurarchitect in België</h1>
-    <div class="hero__intro" lang="en">
-      <p>Interior architecture office drawn to stillness <br />and tactility. We craft spaces that soften <br />the noise, age with grace and anchor the everyday.</p>
+    <div class="hero__intro">
+      <p>Interieurarchitectuur met aandacht voor <br />stilte en tactiliteit. We creëren ruimtes die <br />verstillen, in schoonheid verouderen en <br />het dagelijkse ritueel verankeren.</p>
     </div>
   </div>
   <div class="hero__scroll"><span>Scroll</span><span class="arrow">↓</span></div>
