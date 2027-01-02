@@ -133,6 +133,10 @@ Fonts geladen via Google Fonts in `styles.css`:
 - Vertraging via `.d1`, `.d2`, `.d3` (0.05s / 0.1s / 0.15s). Duur 0.6s (`--dur-reveal`), 12px beweging, start net voor het blok in beeld komt.
 - Eerste zichtbare elementen in hero: altijd `.reveal.is-visible` (al zichtbaar bij load).
 
+### Openingsscherm (lang.js + `.lintro`)
+- Enkel bij het eerste bezoek: een haarlijn tekent zich, `Studio DOIA` rijst erachter op en zakt terug, het vlak opent langs de lijn naar boven en onder. Ongeveer 3 s, klik of scroll slaat over.
+- Niet bij bezoek via advertenties of bij `prefers-reduced-motion`. Opnieuw bekijken: `?intro`.
+
 ### Knoppen
 - `.btn`: ink achtergrond, paper tekst. Hover: accent achtergrond.
 - Zwarte knop enkel voor "Plan een kennismaking"; andere acties als `.link-line`.

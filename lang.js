@@ -29,7 +29,7 @@
     try { var u = new URL(el.getAttribute('href'), location.href); return u.pathname + location.hash; } catch (e) { return null; }
   }
 
-  /* ---- 1. Korte merkintro (eenmalig, ±1,5 s, geen knoppen) ---- */
+  /* ---- 1. Korte merkintro (eenmalig, ±3 s, klik of scroll slaat over) ---- */
   function intro(done) {
     if (!force && (get(INTRO) || fromAd || reduce)) return done();
     set(INTRO, '1');
@@ -39,16 +39,23 @@
     g.setAttribute('aria-hidden', 'true');
     g.innerHTML = '<div class="lintro__mark">' + name.split('').map(function (c, i) {
       return '<span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>';
-    }).join('') + '</div>';
+    }).join('') + '</div><div class="lintro__line"></div>';
     document.body.appendChild(g);
     requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add('is-in'); }); });
     var closed = false;
     function close() {
       if (closed) return; closed = true;
       g.classList.add('is-out');
-      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); done(); }, 700);
+      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); done(); }, 1400);
     }
-    var t = setTimeout(close, 1500);
+    // pas openen als het eerste grote beeld er is, met hoogstens 1,2 s extra geduld
+    var t = setTimeout(function () {
+      var img = document.querySelector('.hero__slide.is-active img');
+      if (!img || img.complete) return close();
+      img.addEventListener('load', close);
+      img.addEventListener('error', close);
+      t = setTimeout(close, 1200);
+    }, 1750);
     g.addEventListener('click', function () { clearTimeout(t); close(); });
     window.addEventListener('keydown', function k() { window.removeEventListener('keydown', k); clearTimeout(t); close(); });
     window.addEventListener('wheel', function w() { window.removeEventListener('wheel', w); clearTimeout(t); close(); }, { passive: true });
