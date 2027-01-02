@@ -134,7 +134,7 @@ Fonts geladen via Google Fonts in `styles.css`:
 - Eerste zichtbare elementen in hero: altijd `.reveal.is-visible` (al zichtbaar bij load).
 
 ### Openingsscherm (lang.js + `.lintro`)
-- Enkel bij het eerste bezoek: een haarlijn tekent zich, `Studio DOIA` rijst erachter op en zakt terug, het vlak opent langs de lijn naar boven en onder. Ongeveer 3 s, klik of scroll slaat over.
+- Enkel bij het eerste bezoek: `Studio DOIA` verschijnt stil terwijl de letters heel licht naar elkaar toe komen, daarna lost het vlak op in het beeld. Geen lijnen of schuivende vlakken. Ongeveer 3 s, klik of scroll slaat over.
 - Niet bij bezoek via advertenties of bij `prefers-reduced-motion`. Opnieuw bekijken: `?intro`.
 
 ### Knoppen

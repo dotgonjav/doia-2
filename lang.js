@@ -39,14 +39,14 @@
     g.setAttribute('aria-hidden', 'true');
     g.innerHTML = '<div class="lintro__mark">' + name.split('').map(function (c, i) {
       return '<span style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>';
-    }).join('') + '</div><div class="lintro__line"></div>';
+    }).join('') + '</div>';
     document.body.appendChild(g);
     requestAnimationFrame(function () { requestAnimationFrame(function () { g.classList.add('is-in'); }); });
     var closed = false;
     function close() {
       if (closed) return; closed = true;
       g.classList.add('is-out');
-      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); done(); }, 1400);
+      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); done(); }, 1300);
     }
     // pas openen als het eerste grote beeld er is, met hoogstens 1,2 s extra geduld
     var t = setTimeout(function () {
@@ -55,7 +55,7 @@
       img.addEventListener('load', close);
       img.addEventListener('error', close);
       t = setTimeout(close, 1200);
-    }, 1750);
+    }, 1950);
     g.addEventListener('click', function () { clearTimeout(t); close(); });
     window.addEventListener('keydown', function k() { window.removeEventListener('keydown', k); clearTimeout(t); close(); });
     window.addEventListener('wheel', function w() { window.removeEventListener('wheel', w); clearTimeout(t); close(); }, { passive: true });
