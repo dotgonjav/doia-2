@@ -219,7 +219,7 @@ a { color: inherit; text-decoration: none; }
 /* korte merkintro bij eerste bezoek (lang.js) */
 .lintro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--paper);color:var(--ink);cursor:pointer;transition:opacity .7s var(--ease)}
 .lintro.is-out{opacity:0;pointer-events:none}
-.lintro__mark{font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.28em;font-size:var(--fs);line-height:1;padding-left:.28em;white-space:nowrap;transition:transform .7s var(--ease)}
+.lintro__mark{font-family:var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.28em;font-size:var(--fs);line-height:1;padding-left:.28em;white-space:nowrap;transition:transform .7s var(--ease)}
 .lintro.is-out .lintro__mark{transform:translateY(-12px)}
 .lintro__mark span{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(6px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease);transition-delay:calc(.1s + var(--i) * .04s)}
 .lintro.is-in .lintro__mark span{opacity:1;transform:none;filter:none}
@@ -512,7 +512,7 @@ html.menu-open{overflow:hidden}
 .post__frame{aspect-ratio:4/5}
 .post:hover .post__frame img{transform:scale(1.035)}
 .post__meta{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:var(--fs);letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-2)}
-.post__meta span+span::before{content:"·";margin-right:8px}
+.post__meta span+span::before{content:"–";margin-right:8px}
 .post__title{text-wrap:balance}
 .post__title span{border-bottom:1px solid transparent;transition:border-color .4s var(--ease)}
 .post:hover .post__title span{border-color:var(--ink)}
@@ -598,6 +598,10 @@ section.cta h2, section.proj-cta h2, section.blog-cta h2 { max-width: 36ch; }
 /* gsm: introtekst op vier regels, zodat ze onder het lichte raam blijft als de cookiebalk openstaat */
 @media (max-width: 430px) { .hero__cap .hero__intro { letter-spacing: 0.07em; } }
 @media (max-width: 480px) { .cookie .cookie__btn { padding-inline: 6px; letter-spacing: 0.04em; } }
+
+/* Nooit bolletjes: opsommingen krijgen een streepje */
+ul { list-style-type: "–  "; }
+.prose ul, .legal ul { padding-left: 1.4em; }
 
 /* Gegevens, geen paragrafen: contactgegevens, projectgegevens, datum, keuzevakjes. Plex Mono staat altijd in drukletters */
 .info__block p, .info__block a, .specs .v, .art-aside dd, .opt__v, .opt__s, .wiz__pc-out {

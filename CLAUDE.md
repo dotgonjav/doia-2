@@ -77,7 +77,7 @@ Fonts geladen via Google Fonts in `styles.css`:
 **Regels**:
 - Body copy altijd Plex Sans, font-weight 400, `--fs`, line-height 1.65, kleur `--ink-2`. Overal identiek: geen vet, geen cursief, geen donkerdere accentzin in een paragraaf.
 - Headings altijd Plex Mono, in drukletters, overal even groot (zie hierboven). Nooit een titel groter maken op één pagina.
-- Nooit bold (700) gebruiken - maximaal 500 voor wordmark.
+- Alles in font-weight 400, ook het woordmerk. Nooit vet.
 
 ---
 
@@ -174,6 +174,7 @@ Gedeelde bestanden (nooit per pagina dupliceren):
 ## 8. Wat nooit mag
 
 - Geen emoji's.
+- Geen bolletjes: opsommingen met een streepje (`–`), ook tussen gegevens en talen (NL – EN), nooit `•` of `·`.
 - Geen afgeronde hoeken op containers (enkel op knoppen als dat zo is gedefineerd - hier: geen).
 - Geen gradiëntachtergronden (enkel de hero-scrim is toegestaan).
 - Geen nieuwe kleuren buiten de CSS-variabelen.
